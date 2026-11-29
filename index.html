@@ -534,6 +534,7 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
 .io-waves path{animation:iowv .6s infinite alternate}
 .io-waves path:nth-child(2){animation-delay:.15s}.io-waves path:nth-child(3){animation-delay:.3s}
 @keyframes iowv{from{opacity:.2}to{opacity:1}}
+#tSnd .s-on{display:none}#tSnd.on .s-on{display:block}#tSnd.on .s-off{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -609,6 +610,7 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
       <button data-tool="p1"><i class="probe-dot" style="background:#ffc21a">1</i><span>โพรบ 1</span></button>
       <button data-tool="p2"><i class="probe-dot" style="background:#38d6f0">2</i><span>โพรบ 2</span></button>
       <button id="tInfo" aria-label="เปิด/ปิดคำอธิบายอุปกรณ์" title="เปิด/ปิดคำอธิบายอุปกรณ์"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg><span>คำอธิบาย</span></button>
+      <button id="tSnd" aria-label="เปิด/ปิดเสียงการทำงาน" title="เปิด/ปิดเสียงการทำงานของอุปกรณ์"><svg class="s-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" fill-opacity=".25"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.3a6.5 6.5 0 0 1 0 9.4"/></svg><svg class="s-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg><span>เสียง</span></button>
       <button id="tProps" aria-label="เปิด/ปิดแผงข้อมูลอุปกรณ์" title="เปิด/ปิดแผงข้อมูลอุปกรณ์เมื่อแตะเลือก"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M3 7.5h14M6 11h5M6 13.5h8" stroke-linecap="round"/></svg><span>ข้อมูล</span></button>
       <button id="tProbeOff" class="edit-only" aria-label="ยกเลิกโพรบ" title="ยกเลิกโพรบ (เลือกโพรบ 1 หรือ 2 ไว้ก่อนเพื่อยกเลิกเฉพาะช่องนั้น)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L17 17"/><path d="M13.5 3.5l4 4M17.5 3.5l-4 4" stroke="#e5484d"/></svg><span>ล้างโพรบ</span></button>
       <button data-tool="del" class="edit-only"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg><span>ลบ</span></button>
@@ -699,7 +701,7 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
   <label class="opt"><span>แสดงชื่อและค่าอุปกรณ์</span><input type="checkbox" id="optVal" checked></label>
   <label class="opt"><span>ระบายสีสายตามแรงดัน (เขียว = บวก, แดง = ลบ)</span><input type="checkbox" id="optVcol" checked></label>
   <label class="opt"><span>ความเร็วจุดแสดงกระแส</span><input type="range" id="optDot" min="0.2" max="3" step="0.1" value="1"></label>
-  <label class="opt"><span>เปิดเสียงลำโพง/บัซเซอร์ (ระดับเสียงตามความถี่สัญญาณ)</span><input type="checkbox" id="optSnd"></label>
+  <label class="opt"><span>เปิดเสียงการทำงาน (ลำโพง ไซเรน บัซเซอร์ สวิตช์ หลอดไฟ มอเตอร์ รีเลย์)</span><input type="checkbox" id="optSnd"></label>
   <label class="opt"><span>ธีม</span><select id="optTheme"><option value="auto">ตามระบบ</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label>
   <h3>วิธีใช้</h3>
   <ul class="help">
@@ -4230,6 +4232,77 @@ $('#tInfo').addEventListener('click', () => {
     update(false);
   });
   el.addEventListener('change', () => save());
+}
+
+/* ---------- sound effects: switches, lamps / LEDs, motors, relays (uses the same sound switch) ---------- */
+{
+  const SFX = { prev: new Map(), last: new Map(), hum: null, noise: null, budget: 0 };
+  const ctx = () => (AUD.on && AUD.ctx && AUD.ctx.state !== 'closed') ? AUD.ctx : null;
+  const out = a => { const gn = a.createGain(); gn.connect(a.destination); return gn; };
+  function noiseBuf(a) { if (SFX.noise) return SFX.noise; const n = a.sampleRate * 0.08, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); return SFX.noise = b; }
+  function click(freq = 2500, vol = 0.35, dur = 0.03) { const a = ctx(); if (!a) return; const t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), gn = out(a); s.buffer = noiseBuf(a); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.001, t + dur); s.connect(f).connect(gn); s.start(t); s.stop(t + dur + .02); }
+  function ping(freq, dur = 0.12, vol = 0.08, type = 'sine', f2) { const a = ctx(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), gn = out(a); o.type = type; o.frequency.setValueAtTime(freq, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.005); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(gn); o.start(t); o.stop(t + dur + .02); }
+  const SND = {
+    swOn: () => { click(3200, .4, .025); setTimeout(() => click(1800, .25, .03), 18); },
+    swOff: () => { click(2200, .35, .03); },
+    pbDown: () => click(1400, .35, .035),
+    pbUp: () => click(2600, .25, .025),
+    lampOn: () => { click(5000, .12, .02); ping(880, .25, .05, 'sine', 660); },
+    lampOff: () => ping(520, .18, .035, 'sine', 330),
+    ledOn: () => ping(1760, .07, .035, 'triangle'),
+    ledOff: () => ping(990, .06, .02, 'triangle'),
+    relayOn: () => { click(900, .45, .04); setTimeout(() => click(2800, .2, .02), 12); },
+    relayOff: () => click(1200, .35, .035),
+  };
+  const rate = new Map();
+  function play(c, key) {
+    const now = performance.now(), id = c.ref + key;
+    const r = rate.get(c) || { t0: now, n: 0 }; if (now - r.t0 > 1000) { r.t0 = now; r.n = 0; } r.n++; rate.set(c, r);
+    if (r.n > 6) return; // flickering faster than the ear can follow (e.g. kHz oscillators) → stay quiet
+    if (now - (SFX.last.get(id) || 0) < 110 || SFX.budget <= 0) return; SFX.last.set(id, now); SFX.budget--; SND[key]();
+  }
+  function hum(rpm) {
+    const a = ctx(); if (!a) { if (SFX.hum) SFX.hum.g.gain.value = 0; return; }
+    if (!SFX.hum) {
+      const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), g2 = a.createGain();
+      o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 2; g.gain.value = 0; g2.gain.value = .25;
+      o.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(a.destination); o.start(); o2.start(); SFX.hum = { o, o2, f, g };
+    }
+    const t = a.currentTime, k = clamp(rpm / 3000, 0, 1.3), on = rpm > 30 && UI.running;
+    SFX.hum.o.frequency.setTargetAtTime(35 + rpm / 22, t, .05); SFX.hum.o2.frequency.setTargetAtTime((rpm / 60) * 2 * 6 + 20, t, .05);
+    SFX.hum.f.frequency.setTargetAtTime(300 + 900 * k, t, .05);
+    SFX.hum.g.gain.setTargetAtTime(on ? 0.02 + 0.06 * Math.min(k, 1) : 0, t, .06);
+  }
+  function tick() {
+    SFX.budget = 4;
+    const seen = new Set();
+    let maxRpm = 0;
+    for (const c of S.comps) {
+      seen.add(c);
+      const st = c.st || {}; let cur;
+      if (c.t === 'SW') cur = !!c.p.closed; else if (c.t === 'PB') cur = !!c.p.pressed; else if (c.t === 'LSW') cur = !!c.p.on;
+      else if (c.t === 'LAMP' || c.t === 'LED') { if (!UI.running) continue; cur = (c.t === 'LAMP' ? lampB(c) : ledBright(c)) > 0.15; }
+      else if (c.t === 'RELAY') cur = !!st.on;
+      else if (c.t === 'MOTOR') { maxRpm = Math.max(maxRpm, Math.abs(st.w || 0) * 60 / (2 * PI)); continue; }
+      else continue;
+      const p = SFX.prev.get(c);
+      SFX.prev.set(c, cur);
+      if (p === undefined || p === cur) continue;
+      if (c.t === 'SW' || c.t === 'LSW') play(c, cur ? 'swOn' : 'swOff');
+      else if (c.t === 'PB') play(c, cur ? 'pbDown' : 'pbUp');
+      else if (c.t === 'LAMP') play(c, cur ? 'lampOn' : 'lampOff');
+      else if (c.t === 'LED') play(c, cur ? 'ledOn' : 'ledOff');
+      else if (c.t === 'RELAY') play(c, cur ? 'relayOn' : 'relayOff');
+    }
+    for (const c of SFX.prev.keys()) if (!seen.has(c)) SFX.prev.delete(c);
+    hum(maxRpm);
+  }
+  const at0 = audioTick;
+  audioTick = function () { at0(); try { tick(); } catch (e) { } };
+  const btn = $('#tSnd'), opt = $('#optSnd');
+  const sync = () => btn.classList.toggle('on', !!opt.checked);
+  btn.addEventListener('click', () => { opt.checked = !opt.checked; opt.dispatchEvent(new Event('change')); sync(); toast(opt.checked ? 'เปิดเสียงการทำงานของอุปกรณ์' : 'ปิดเสียง'); if (opt.checked) SND.swOn(); });
+  opt.addEventListener('change', sync); sync();
 }
 
 /* ---------- boot ---------- */
