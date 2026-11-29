@@ -538,6 +538,14 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
 .io-row.vst{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.io-row.vst .io-btn{touch-action:none;user-select:none;padding:5px 0}.io-row.vst .io-btn.on{background:#5dff7a;color:#0b1a0e}
 .tvol{display:flex;align-items:center;gap:3px;font-size:11px;margin:0 4px}.tvol input{width:70px;accent-color:#ffc21a}.tvol output{min-width:30px;opacity:.8}
 @media (max-width:900px) and (orientation:portrait), (max-width:640px){.tvol input{width:54px}.tvol output{display:none}}
+#viewSeg button.dis{opacity:.38;cursor:not-allowed}
+#v3bar{display:none;position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:3;gap:4px;align-items:center;padding:5px;border-radius:10px;background:rgba(18,22,28,.82);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+body.view-p3d #v3bar{display:flex}body.view-p3d #props,body.view-p3d #ws{z-index:4}
+#v3bar button{flex:0 0 auto;height:28px;padding:0 9px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e9edf2;font:600 12px var(--ui);cursor:pointer;white-space:nowrap}
+#v3bar button:hover{background:rgba(255,255,255,.14)}#v3bar button.on{background:#ffc21a;border-color:#ffc21a;color:#221a00}
+#v3bar i{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 2px;flex:0 0 auto}
+body.view-p3d #cv{cursor:grab;touch-action:none}body.view-p3d #cv:active{cursor:grabbing}
+@media (max-width:900px) and (orientation:portrait), (max-width:640px){#v3bar{top:auto;bottom:62px}#v3bar button{height:26px;padding:0 7px;font-size:11px}}
 #tSnd .s-on{display:none}#tSnd.on .s-on{display:block}#tSnd.on .s-off{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -588,7 +596,7 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
     </div>
     <div class="seg" id="modeSeg" role="group" aria-label="โหมด"><button data-m="edit"><span class="lg">โหมด</span>แก้ไข</button><button data-m="exp" class="on"><span class="lg">โหมด</span>ทดลอง</button></div>
     <div class="seg" id="viewSeg" role="group" aria-label="มุมมอง">
-      <button data-v="sch" class="on"><span class="lg">Schematic</span><span class="sm">วงจร</span></button><button data-v="pcb">PCB</button><button data-v="real"><span class="lg">Real Lab</span><span class="sm">Lab</span></button>
+      <button data-v="sch" class="on"><span class="lg">Schematic</span><span class="sm">วงจร</span></button><button data-v="pcb">PCB</button><button data-v="p3d">3D</button><button data-v="real"><span class="lg">Real Lab</span><span class="sm">Lab</span></button><button data-v="kit">E-Kit</button>
     </div>
     <div class="hgroup">
       <button id="btnRun" class="ibtn" aria-label="หยุดชั่วคราว"><svg class="pa" viewBox="0 0 20 20"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16Z" fill="currentColor"/></svg></button>
@@ -616,7 +624,7 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
       <button id="tInfo" aria-label="เปิด/ปิดคำอธิบายอุปกรณ์" title="เปิด/ปิดคำอธิบายอุปกรณ์"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg><span>คำอธิบาย</span></button>
       <button id="tSnd" aria-label="เปิด/ปิดเสียงการทำงาน" title="เปิด/ปิดเสียงการทำงานของอุปกรณ์"><svg class="s-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" fill-opacity=".25"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.3a6.5 6.5 0 0 1 0 9.4"/></svg><svg class="s-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg><span>เสียง</span></button>
       <button id="tProps" aria-label="เปิด/ปิดแผงข้อมูลอุปกรณ์" title="เปิด/ปิดแผงข้อมูลอุปกรณ์เมื่อแตะเลือก"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M3 7.5h14M6 11h5M6 13.5h8" stroke-linecap="round"/></svg><span>ข้อมูล</span></button>
-      <button id="tProbeOff" class="edit-only" aria-label="ยกเลิกโพรบ" title="ยกเลิกโพรบ (เลือกโพรบ 1 หรือ 2 ไว้ก่อนเพื่อยกเลิกเฉพาะช่องนั้น)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L17 17"/><path d="M13.5 3.5l4 4M17.5 3.5l-4 4" stroke="#e5484d"/></svg><span>ล้างโพรบ</span></button>
+      <button id="tProbeOff" aria-label="ยกเลิกโพรบ" title="ยกเลิกโพรบ (เลือกโพรบ 1 หรือ 2 ไว้ก่อนเพื่อยกเลิกเฉพาะช่องนั้น)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L17 17"/><path d="M13.5 3.5l4 4M17.5 3.5l-4 4" stroke="#e5484d"/></svg><span>ล้างโพรบ</span></button>
       <button data-tool="del" class="edit-only"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg><span>ลบ</span></button>
       <div class="sep"></div>
       <button id="tRot" class="edit-only"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 9a5.5 5.5 0 1 1-2-4.3"/><path d="M14 2v3.5h-3.5"/></svg><span>หมุน</span></button>
@@ -4055,7 +4063,6 @@ cv.addEventListener('wheel', e => {
 
 /* ---------- clear probes (edit mode) ---------- */
 $('#tProbeOff').addEventListener('click', () => {
-  if (!canEdit()) return;
   const only = UI.tool === 'p1' ? 0 : UI.tool === 'p2' ? 1 : -1;
   const ids = only >= 0 ? [only] : [0, 1];
   if (!ids.some(j => scope.ch[j] && scope.ch[j].src)) { toast('ยังไม่มีโพรบให้ยกเลิก'); return; }
@@ -4383,6 +4390,552 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
   const o = $('#optSnd'); if (o) o.closest('.opt').insertAdjacentHTML('afterend', `<label class="opt"><span>ระดับความดังเสียง <output class="volo"></output></span><input type="range" class="volr" min="0" max="100" step="5" style="width:140px"></label>`);
   document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('volr')) VOL.set(+e.target.value / 100); });
   VOL.set(VOL.v);
+}
+
+/* ================= VIEW MODES: edit = schematic only · 3D PCB view · E-Kit trainer view ================= */
+{
+  /* ---------- shared: nets (union-find over wires + terminals; every GND / VCC symbol is its own bus jack) ---------- */
+  const NET = { key: '', list: [], ofPt: new Map() };
+  function netKey() { let s = S.wires.length + '|'; for (const w of S.wires) s += w.x1 + ',' + w.y1 + ',' + w.x2 + ',' + w.y2 + ';'; s += '|'; for (const c of S.comps) s += c.id + c.t + c.x + ',' + c.y + ',' + c.r + (c.m ? 'm' : '') + ';'; return s; }
+  function nets() {
+    const k = netKey(); if (k === NET.key) return NET; NET.key = k;
+    const par = new Map(), f = a => { while (par.get(a) !== a) { par.set(a, par.get(par.get(a))); a = par.get(a); } return a; };
+    const add = a => { if (!par.has(a)) par.set(a, a); return a; }, uni = (a, b) => { a = f(add(a)); b = f(add(b)); if (a !== b) par.set(a, b); };
+    for (const w of S.wires) uni(K(w.x1, w.y1), K(w.x2, w.y2));
+    const terms = [];
+    for (const c of S.comps) termPos(c).forEach((p, i) => { add(K(p[0], p[1])); terms.push({ c, i, x: p[0], y: p[1], k: K(p[0], p[1]) }); });
+    const groups = new Map();
+    for (const t of terms) { const r = f(t.k); if (!groups.has(r)) groups.set(r, { terms: [], type: 'sig', idx: 0 }); groups.get(r).terms.push(t); }
+    const list = [...groups.values()]; let n = 0;
+    for (const g of list) {
+      let pw = false, gd = false;
+      for (const t of g.terms) {
+        const tt = t.c.t;
+        if (tt === 'GND') gd = true;
+        else if (tt === 'VCC') pw = true;
+        else if ((tt === 'VDC' || tt === 'VADJ') && t.i === 0) pw = true;
+        else if ((tt === 'VDC' || tt === 'VADJ' || tt === 'FG' || tt === 'VAC' || tt === 'CLK') && t.i === 1) gd = gd || g.terms.some(o => o.c.t === 'GND');
+        if (tt === 'T555' && t.i === 4) pw = true;
+      }
+      g.type = gd ? 'gnd' : pw ? 'pwr' : 'sig'; if (g.type === 'sig') g.idx = n++;
+      for (const t of g.terms) t.net = g;
+    }
+    // source minus terminals that are not grounded still read as "−" (black)
+    for (const g of list) if (g.type === 'sig' && g.terms.some(t => ['VDC', 'VADJ'].includes(t.c.t) && t.i === 1)) g.type = 'neg';
+    NET.list = list; NET.ofPt = new Map(); for (const g of list) for (const t of g.terms) NET.ofPt.set(t.k, g);
+    return NET;
+  }
+  const SIGC = ['#f2c200', '#1f6fe0', '#2aa84a', '#f07c12', '#f4f4f4', '#8e4fd6', '#16b6c8', '#d63c8a'];
+  const netCol = g => g.type === 'gnd' || g.type === 'neg' ? '#1b1b1d' : g.type === 'pwr' ? '#e0261f' : SIGC[g.idx % SIGC.length];
+
+  /* ---------- view gating: edit mode shows the schematic only ---------- */
+  UI.expView = UI.view !== 'sch' ? UI.view : 'sch';
+  try { const ev = localStorage.getItem('circuitsim-expview'); if (ev) UI.expView = ev; } catch (e) { }
+  const VNAME = { sch: 'วงจร (Schematic)', pcb: 'PCB', p3d: 'PCB 3 มิติ', real: 'Real Lab', kit: 'E-Kit ชุดทดลอง' };
+  const setView0 = setView;
+  setView = function (v) {
+    if (UI.mode === 'edit' && v !== 'sch') { toast('โหมดแก้ไขดูได้เฉพาะมุมมองวงจร (Schematic) · เปลี่ยนเป็นโหมดทดลองเพื่อดู PCB / 3D / Lab / E-Kit'); v = 'sch'; }
+    else if (UI.mode !== 'edit') { UI.expView = v; try { localStorage.setItem('circuitsim-expview', v); } catch (e) { } }
+    setView0(v); viewChanged();
+  };
+  const setMode1 = setMode;
+  setMode = function (m) {
+    setMode1(m);
+    if (m === 'edit') { if (UI.view !== 'sch') setView0('sch'); }
+    else if (UI.expView && UI.expView !== UI.view) setView0(UI.expView);
+    viewChanged();
+  };
+  function viewChanged() {
+    document.body.classList.toggle('view-p3d', UI.view === 'p3d'); document.body.classList.toggle('view-kit', UI.view === 'kit');
+    document.querySelectorAll('#viewSeg button').forEach(b => { const off = UI.mode === 'edit' && b.dataset.v !== 'sch'; b.classList.toggle('dis', off); b.title = off ? 'ใช้ได้ในโหมดทดลอง' : VNAME[b.dataset.v] || ''; });
+    if (UI.view === 'p3d') { $('#hint').textContent = 'มุมมอง 3 มิติ · ลากเพื่อหมุนบอร์ด · ล้อเมาส์ / สองนิ้วเพื่อซูม · แตะอุปกรณ์เพื่อเลือกหรือกดสวิตช์ · ดับเบิลคลิกเพื่อรีเซ็ตมุมมอง'; P3.fitReq = true; }
+    else if (typeof setTool === 'function') setTool(UI.tool);
+    if (UI.view === 'kit' && UI._lastV !== 'kit') requestAnimationFrame(() => { try { fitView(); } catch (e) { } });
+    UI._lastV = UI.view;
+  }
+
+  /* ======================================================================================
+     3D PCB VIEW (software renderer: textured board + extruded parts, painter's algorithm)
+     ====================================================================================== */
+  const P3 = { yaw: -0.42, e: 0.9, z: 1, tyaw: -0.42, te: 0.9, tz: 1, spin: false, show: { parts: true, cu: true, names: true }, key: '', tex: {}, bd: null, pick: [], fitReq: true, ptr: new Map(), drag: null };
+  const T = 0.63, PPG = 18;          // board thickness (grid = 2.54 mm) · texture px per grid
+  const hex2 = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const LIGHT = nrm([-0.45, 1, 0.55]);
+
+  function wxBox(c, b) { // world bbox of a local px box
+    const pts = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(([x, y]) => lrot(c, x / G, y / G));
+    const xs = pts.map(p => c.x + p[0]), ys = pts.map(p => c.y + p[1]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  function boardBounds() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const inc = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+    for (const w of S.wires) { inc(w.x1, w.y1); inc(w.x2, w.y2); }
+    for (const c of S.comps) { const b = wxBox(c, bodyOf(c)); inc(b[0], b[1]); inc(b[2], b[3]); for (const p of termPos(c)) inc(p[0], p[1]); }
+    if (!isFinite(x0)) { x0 = -10; y0 = -8; x1 = 10; y1 = 8; }
+    const m = 3; return [Math.floor(x0 - m), Math.floor(y0 - m), Math.ceil(x1 + m), Math.ceil(y1 + m)];
+  }
+  /* single-sided board: all copper on the BOTTOM; a trace that would cross another net becomes a jumper wire on top */
+  function jumpers() {
+    const J = new Set(), ws = S.wires, netOf = w => NET.ofPt.get(K(w.x1, w.y1)) || w;
+    for (const a of ws) { if (a.x1 !== a.x2) continue; const ya = Math.min(a.y1, a.y2), yb = Math.max(a.y1, a.y2);
+      for (const b of ws) { if (b.y1 !== b.y2 || b === a) continue; const xa = Math.min(b.x1, b.x2), xb = Math.max(b.x1, b.x2);
+        if (a.x1 > xa && a.x1 < xb && b.y1 > ya && b.y1 < yb && netOf(a) !== netOf(b)) { J.add(a); break; } } }
+    return J;
+  }
+  function srcLabel(c, i) {
+    const tn = DEF[c.t].tn[i] || '', nt = NET.ofPt.get(K(...termPos(c)[i]));
+    if (c.t === 'VCC') return '+' + trimNum(c.p.V) + 'V';
+    if (c.t === 'GND') return 'GND';
+    if (nt && nt.type === 'gnd') return 'GND';
+    if (c.t === 'VDC' || c.t === 'VADJ') return tn === '+' ? '+' + trimNum(c.p.V) + 'V' : '−';
+    if (c.t === 'FG') return tn === '+' ? 'SIG IN' : 'COM';
+    if (c.t === 'VAC') return 'AC ' + trimNum(c.p.Vrms) + 'V';
+    return tn;
+  }
+  const SRC = new Set(['VDC', 'VADJ', 'VAC', 'FG', 'IDC', 'CLK']);
+
+  /* ---------- board textures (top / bottom) ---------- */
+  function buildTex(side, bd) {
+    const [bx0, by0, bx1, by1] = bd, W = (bx1 - bx0) * PPG, H = (by1 - by0) * PPG;
+    const cvs = document.createElement('canvas'); cvs.width = W; cvs.height = H; const t = cvs.getContext('2d');
+    const gr = t.createLinearGradient(0, 0, W, H); gr.addColorStop(0, side === 'top' ? '#14703f' : '#106236'); gr.addColorStop(1, side === 'top' ? '#0c5530' : '#0b4a2a');
+    t.fillStyle = gr; t.fillRect(0, 0, W, H);
+    t.setTransform(PPG, 0, 0, PPG, -bx0 * PPG, -by0 * PPG); t.lineCap = 'round'; t.lineJoin = 'round';
+    const mir = side === 'bot';
+    const txt = (s, x, y, px, col, al = 'center') => { t.save(); t.translate(x, y); t.scale((mir ? -1 : 1) / PPG, 1 / PPG); t.font = `700 ${px}px "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif`; t.fillStyle = col; t.textAlign = al; t.textBaseline = 'middle'; t.fillText(s, 0, 0); t.restore(); };
+    // board outline silk + corner eyelets
+    t.strokeStyle = 'rgba(240,240,232,.55)'; t.lineWidth = .12; t.strokeRect(bx0 + .5, by0 + .5, bx1 - bx0 - 1, by1 - by0 - 1);
+    // copper (single-sided: bottom only)
+    const J = jumpers();
+    if (side === 'bot' && P3.show.cu) {
+      // ground pour: one copper area joins every GND point, with clearance around the other nets
+      const isG = k => { const n = NET.ofPt.get(k); return n && n.type === 'gnd'; };
+      if (NET.list.some(n => n.type === 'gnd')) {
+        const pc = document.createElement('canvas'); pc.width = W; pc.height = H; const q = pc.getContext('2d');
+        q.setTransform(PPG, 0, 0, PPG, -bx0 * PPG, -by0 * PPG); q.lineCap = 'round';
+        q.fillStyle = '#b5793a'; q.fillRect(bx0 + 1.1, by0 + 1.1, bx1 - bx0 - 2.2, by1 - by0 - 2.2);
+        q.globalCompositeOperation = 'destination-out'; q.strokeStyle = '#000'; q.fillStyle = '#000';
+        for (const w of S.wires) if (!J.has(w) && !isG(K(w.x1, w.y1))) { q.lineWidth = 1.5; q.beginPath(); q.moveTo(w.x1, w.y1); q.lineTo(w.x2, w.y2); q.stroke(); }
+        for (const c of S.comps) for (const [x, y] of termPos(c)) if (!isG(K(x, y))) { q.beginPath(); q.arc(x, y, 1.15, 0, 7); q.fill(); }
+        for (const w of J) for (const [x, y] of [[w.x1, w.y1], [w.x2, w.y2]]) if (!isG(K(x, y))) { q.beginPath(); q.arc(x, y, 1, 0, 7); q.fill(); }
+        for (const [x, y] of [[bx0 + 1.2, by0 + 1.2], [bx1 - 1.2, by0 + 1.2], [bx1 - 1.2, by1 - 1.2], [bx0 + 1.2, by1 - 1.2]]) { q.beginPath(); q.arc(x, y, 1.5, 0, 7); q.fill(); }
+        t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.drawImage(pc, 0, 0); t.fillStyle = 'rgba(255,220,160,.08)'; t.restore();
+      }
+      for (const pass of [0, 1]) for (const w of S.wires) {
+        if (J.has(w)) continue;
+        const nt = NET.ofPt.get(K(w.x1, w.y1)), wide = nt && (nt.type === 'pwr' || nt.type === 'gnd');
+        t.strokeStyle = pass ? '#d99a4c' : '#8a5a22'; t.lineWidth = (wide ? .78 : .5) - (pass ? .12 : 0);
+        t.beginPath(); t.moveTo(w.x1, w.y1); t.lineTo(w.x2, w.y2); t.stroke();
+      }
+    }
+    const termK = new Set(); for (const c of S.comps) for (const p of termPos(c)) termK.add(K(p[0], p[1]));
+    const jp = []; for (const w of J) for (const [x, y] of [[w.x1, w.y1], [w.x2, w.y2]]) if (!termK.has(K(x, y))) jp.push([x, y]);
+    for (const [x, y] of jp) { t.fillStyle = '#c9ced5'; t.beginPath(); t.arc(x, y, .48, 0, 7); t.fill(); }
+    if (side === 'top') { t.strokeStyle = 'rgba(242,242,234,.5)'; t.lineWidth = .08; t.setLineDash([.3, .25]); for (const w of J) { t.beginPath(); t.moveTo(w.x1, w.y1); t.lineTo(w.x2, w.y2); t.stroke(); } t.setLineDash([]); }
+    // through-hole pads (tinned, plated)
+    for (const c of S.comps) for (const [x, y] of termPos(c)) {
+      const r = .62, gg = t.createRadialGradient(x - .2, y - .2, .05, x, y, r); gg.addColorStop(0, '#f6f7f9'); gg.addColorStop(1, '#9aa1aa');
+      t.fillStyle = gg; t.beginPath(); t.arc(x, y, r, 0, 7); t.fill();
+      if (side === 'bot') { const sj = t.createRadialGradient(x - .15, y - .15, .02, x, y, .5); sj.addColorStop(0, '#ffffff'); sj.addColorStop(.6, '#c9ced5'); sj.addColorStop(1, '#8e959e'); t.fillStyle = sj; t.beginPath(); t.arc(x, y, .5, 0, 7); t.fill(); }
+    }
+    // silkscreen
+    t.strokeStyle = '#f2f2ea'; t.fillStyle = '#f2f2ea'; t.lineWidth = .1;
+    if (side === 'top') {
+      for (const c of S.comps) {
+        if (c.t === 'GND' || c.t === 'VCC') continue;
+        const b = wxBox(c, bodyOf(c)); t.strokeRect(b[0] - .15, b[1] - .15, b[2] - b[0] + .3, b[3] - b[1] + .3);
+        if (c.ref) txt(c.ref, (b[0] + b[2]) / 2, b[1] - .75, 11, '#f2f2ea');
+      }
+      txt('Electronics Circuit by Suriya PTC', bx0 + 1.4, by1 - 1.3, 13, '#f2f2ea', 'left');
+      const ex = UI.refEx != null && EX[UI.refEx]; if (ex) txt(ex.name.slice(0, 60), bx0 + 1.4, by0 + 1.3, 12, 'rgba(242,242,234,.85)', 'left');
+      txt('TOP', bx1 - 2.2, by1 - 1.3, 13, '#f2f2ea');
+    } else {
+      txt('BOTTOM · ลายทองแดงหน้าเดียว (ด้านลายวงจร)', (bx0 + bx1) / 2, by1 - 1.3, 13, '#f2f2ea');
+    }
+    // power / ground connector labels (both sides)
+    for (const c of S.comps) if (c.t === 'VCC' || c.t === 'GND' || SRC.has(c.t)) termPos(c).forEach((p, i) => { const s = srcLabel(c, i); if (!s) return; const red = /^\+/.test(s); txt(s, p[0], p[1] + (c.t === 'GND' ? 1.25 : -1.25), 11, red ? '#ffb3ab' : '#f2f2ea'); });
+    // drill holes (see-through) + corner mounting holes with eyelets
+    const holes = []; for (const c of S.comps) for (const [x, y] of termPos(c)) holes.push([x, y, .22]); for (const [x, y] of jp) holes.push([x, y, .16]);
+    const cn = [[bx0 + 1.2, by0 + 1.2], [bx1 - 1.2, by0 + 1.2], [bx1 - 1.2, by1 - 1.2], [bx0 + 1.2, by1 - 1.2]];
+    for (const [x, y] of cn) { const gg = t.createRadialGradient(x - .3, y - .3, .1, x, y, .85); gg.addColorStop(0, '#ffffff'); gg.addColorStop(.55, '#c6ccd3'); gg.addColorStop(1, '#7c838c'); t.fillStyle = gg; t.beginPath(); t.arc(x, y, .85, 0, 7); t.fill(); t.strokeStyle = 'rgba(0,0,0,.35)'; t.lineWidth = .06; t.beginPath(); t.arc(x, y, .52, 0, 7); t.stroke(); holes.push([x, y, .45]); }
+    t.globalCompositeOperation = 'destination-out'; t.fillStyle = '#000';
+    for (const [x, y, r] of holes) { t.beginPath(); t.arc(x, y, r, 0, 7); t.fill(); }
+    t.globalCompositeOperation = 'source-over';
+    return cvs;
+  }
+
+  /* ---------- geometry builders (faces in world space: X = circuit x, Y = height, Z = circuit y) ---------- */
+  let F3 = [], GL = [], LB = [];
+  const Wp = (c, lx, ly, h) => { const q = lrot(c, lx, ly); return [c.x + q[0], h, c.y + q[1]]; };
+  function face(p, col, cen, comp, o = {}) { F3.push(Object.assign({ p, col: typeof col === 'string' ? hex2(col) : col, cen, comp }, o)); }
+  function prism(c, poly, y0, y1, col, o = {}) { // poly: local grid pts
+    const top = poly.map(([x, y]) => Wp(c, x, y, y1)), bot = poly.map(([x, y]) => Wp(c, x, y, y0));
+    const cen = [0, 0, 0]; top.forEach(p => { cen[0] += p[0]; cen[2] += p[2]; }); cen[0] /= top.length; cen[2] /= top.length; cen[1] = (y0 + y1) / 2;
+    face(top, o.topCol || col, cen, c, { lbl: o.lbl, em: o.em });
+    for (let i = 0; i < poly.length; i++) { const j = (i + 1) % poly.length; face([bot[i], bot[j], top[j], top[i]], col, cen, c, { em: o.em }); }
+    if (o.bottom) face(bot.slice().reverse(), col, cen, c);
+  }
+  const rectP = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const circP = (cx, cy, r, n = 14, a0 = 0, a1 = 2 * PI) => { const o = []; const full = Math.abs(a1 - a0 - 2 * PI) < 1e-6; const m = full ? n : n + 1; for (let i = 0; i < m; i++) { const a = a0 + (a1 - a0) * i / n; o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return o; };
+  function frustum(c, cx, cy, r0, r1, y0, y1, col, n = 14, o = {}) {
+    const b = [], t = []; for (let i = 0; i < n; i++) { const a = 2 * PI * i / n; b.push(Wp(c, cx + r0 * Math.cos(a), cy + r0 * Math.sin(a), y0)); t.push(Wp(c, cx + r1 * Math.cos(a), cy + r1 * Math.sin(a), y1)); }
+    const cen = Wp(c, cx, cy, (y0 + y1) / 2);
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; face([b[i], b[j], t[j], t[i]], col, cen, c, { em: o.em }); }
+    if (r1 > .01 && o.cap !== false) face(t, o.capCol || col, cen, c, { em: o.em, lbl: o.lbl });
+  }
+  function hcyl(c, ax, ay, bx, by, h, r, col, n = 12, caps = true) {
+    const A = Wp(c, ax, ay, h), B = Wp(c, bx, by, h), d = nrm(sub(B, A)), pp = [-d[2], 0, d[0]];
+    const ring = P => { const o = []; for (let i = 0; i < n; i++) { const a = 2 * PI * i / n, cs = Math.cos(a) * r, sn = Math.sin(a) * r; o.push([P[0] + pp[0] * cs, P[1] + sn, P[2] + pp[2] * cs]); } return o; };
+    const ra = ring(A), rb = ring(B), cen = [(A[0] + B[0]) / 2, h, (A[2] + B[2]) / 2];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; face([ra[i], ra[j], rb[j], rb[i]], col, cen, c); }
+    if (caps) { face(ra, col, cen, c); face(rb, col, cen, c); }
+  }
+  function lead(c, tx, ty, h, ex, ey, col = '#c9ced6') { // terminal (local grid) -> up to h -> body edge
+    const a = Wp(c, tx, ty, 0), m = Wp(c, tx, ty, h), b = Wp(c, ex, ey, h);
+    F3.push({ line: [a, m], col: hex2(col), w: .13, comp: c }); if (Math.hypot(ex - tx, ey - ty) > .05) F3.push({ line: [m, b], col: hex2(col), w: .13, comp: c });
+  }
+  function genericLeads(c, b, h) { // b local px box
+    DEF[c.t].t.forEach(([tx, ty]) => { const [ex, ey] = clipRect(tx * G, ty * G, b); lead(c, tx, ty, h, ex / G, ey / G); });
+  }
+  const B = c => bodyOf(c).map(v => v / G);
+  const lbl = (s, h = .55, col = '#e9ecef') => ({ s, h, col });
+
+  const MOD = {
+    R(c) { const bd = resBands(c.p.R), L = 1.7, r = .42, h = .62; genericLeads(c, [-L * G, -r * G, L * G, r * G], h); hcyl(c, -L, 0, L, 0, h, r, '#d9c08c'); [-1.15, -.75, -.35, .95].forEach((x, i) => hcyl(c, x - .12, 0, x + .12, 0, h, r + .03, bd[i], 10, false)); },
+    LDR(c) { genericLeads(c, bodyOf(c), .3); frustum(c, 0, 0, .9, .9, .15, .55, '#c23b2b', 16, { capCol: '#e3b04b' }); },
+    D(c) { const pwr = c.p.model === 'P' || c.p.model === 'Sch', h = .55; genericLeads(c, [-14, -6, 14, 6], h); hcyl(c, -.7, 0, .7, 0, h, .32, pwr ? '#1f1f1f' : '#d2843c'); hcyl(c, .36, 0, .52, 0, h, .34, pwr ? '#d0d0d0' : '#1c1c1c', 10, false); },
+    ZD(c) { MOD.D(c); }, DIAC(c) { MOD.D(c); },
+    L(c) { genericLeads(c, [-18, -9, 18, 9], .62); hcyl(c, -.9, 0, .9, 0, .62, .5, '#2f6d45'); },
+    C(c) {
+      if (c.p.C >= 1e-6) { const b = B(c), r = Math.min(b[2] - b[0], b[3] - b[1]) / 2 * .95; genericLeads(c, bodyOf(c), .05); frustum(c, 0, 0, r, r, .05, 2.6, '#1f4aa8', 16, { capCol: '#b8c0cc' }); frustum(c, -r * .82, 0, .12, .12, .05, 2.61, '#c7d2ee', 4, { cap: false }); }
+      else { genericLeads(c, [-4, -4, 4, 4], .45); hcyl(c, 0, -.14, 0, .14, 1.05, .55, '#d98a35', 14); }
+    },
+    POT(c) { const b = B(c); genericLeads(c, bodyOf(c), .2); prism(c, rectP(b[0] * .9, b[1] * .9, b[2] * .9, b[3] * .9), .2, 1.1, '#2b5fd9'); frustum(c, 0, 0, .55, .55, 1.1, 1.6, '#f0f0f0', 14); const a = c.p.pos * 1.5 * PI - .75 * PI - PI / 2; F3.push({ line: [Wp(c, -.4 * Math.cos(a), -.4 * Math.sin(a), 1.62), Wp(c, .4 * Math.cos(a), .4 * Math.sin(a), 1.62)], col: [40, 40, 40], w: .12, comp: c }); },
+    SW(c) { genericLeads(c, [-18, -10, 18, 10], .2); prism(c, rectP(-.9, -.5, .9, .5), .2, 1.0, '#222327'); prism(c, rectP(c.p.closed ? 0.05 : -.55, -.2, c.p.closed ? .55 : -.05, .2), 1.0, 1.55, c.p.closed ? '#46c46a' : '#e8e8e8'); },
+    PB(c) { const b = B(c); genericLeads(c, bodyOf(c), .2); prism(c, rectP(-.6, -.6, .6, .6), .2, .9, '#2a2b2f'); frustum(c, 0, 0, .38, .38, .9, c.p.pressed ? 1.05 : 1.4, '#d93a2f', 14); },
+    LSW(c) { genericLeads(c, bodyOf(c), .2); const b = B(c); prism(c, rectP(b[0], b[1], b[2], b[3]), .2, .9, '#3a3f47', { lbl: lbl(c.p.on ? 'H' : 'L', .6) }); frustum(c, (b[0] + b[2]) / 2, 0, .2, .2, .9, 1.5, '#c9ced6', 8); },
+    LED(c) {
+      const m = LEDC[c.p.color] || LEDC.red, br = ledBright(c), k = .55 + .45 * br, col = m.rgb.map(v => Math.round(v * k + 50 * (1 - k)));
+      genericLeads(c, [-4, -4, 4, 4], .2); frustum(c, 0, 0, .62, .62, .2, .38, col, 16, { em: br }); frustum(c, 0, 0, .52, .52, .38, 1.4, col, 16, { cap: false, em: br });
+      [[.52, .45, 1.4, 1.65], [.45, .3, 1.65, 1.82], [.3, .01, 1.82, 1.92]].forEach(([a, b2, y0, y1]) => frustum(c, 0, 0, a, b2, y0, y1, col, 16, { cap: false, em: br }));
+      if (br > .02) GL.push({ p: Wp(c, 0, 0, 1.3), r: 3.2, rgb: m.rgb, b: br });
+    },
+    PHD(c) { genericLeads(c, [-4, -4, 4, 4], .2); frustum(c, 0, 0, .52, .52, .2, 1.3, [200, 215, 230], 14); },
+    LPROBE(c) { const on = c._nd && HI(nodeV(c._nd[0])); genericLeads(c, bodyOf(c), .2); frustum(c, 1.2, 0, .45, .45, .2, 1.3, on ? [255, 70, 50] : [110, 36, 32], 14, { em: on ? 1 : 0 }); if (on) GL.push({ p: Wp(c, 1.2, 0, 1.2), r: 2.6, rgb: [255, 60, 40], b: 1 }); },
+    LAMP(c) { const b = lampB(c), col = b > .02 ? [255, 236 - 30 * (1 - b), 150] : [222, 230, 238]; genericLeads(c, [-6, -6, 6, 6], .2); frustum(c, 0, 0, .42, .42, .2, .8, '#b9bfc7', 14); [[.42, .8, .8, 1.25], [.8, .9, 1.25, 1.7], [.9, .75, 1.7, 2.2], [.75, .35, 2.2, 2.55], [.35, .01, 2.55, 2.65]].forEach(([a, b2, y0, y1]) => frustum(c, 0, 0, a, b2, y0, y1, col, 16, { cap: false, em: b })); if (b > .02) GL.push({ p: Wp(c, 0, 0, 1.8), r: 5, rgb: [255, 210, 90], b }); },
+    MOTOR(c) { const b = B(c); genericLeads(c, bodyOf(c), .9); hcyl(c, -1, 0, 1, 0, .95, .85, '#b9c0c8', 16); hcyl(c, 1, 0, 1.6, 0, .95, .12, '#e8e8e8', 8); const th = (c.st && c.st.th) || 0; const a = Wp(c, 1.62, 0, .95); F3.push({ line: [[a[0], a[1] + .7 * Math.sin(th), a[2] + .7 * Math.cos(th)], [a[0], a[1] - .7 * Math.sin(th), a[2] - .7 * Math.cos(th)]], col: [255, 194, 26], w: .25, comp: c }); },
+    BUZ(c) { const on = c.st && c.st.on; genericLeads(c, [-6, -6, 6, 6], .1); frustum(c, 0, 0, .95, .95, .1, 1.2, '#1c1c1e', 18, { capCol: '#2a2a2e', lbl: lbl(on ? '♪' : '+', .7, on ? '#ffc21a' : '#ddd') }); },
+    SPK(c) { genericLeads(c, [-6, -6, 6, 6], .1); frustum(c, 0, 0, 1.3, 1.3, .1, .5, '#5b6068', 20, { capCol: '#2b2e33' }); frustum(c, 0, 0, .45, .45, .5, .7, '#c9ced6', 12); },
+    RELAY(c) { const b = B(c); genericLeads(c, bodyOf(c), .1); prism(c, rectP(b[0] + .1, b[1] + .1, b[2] - .1, b[3] - .1), .1, 1.9, '#2d5fc4', { lbl: lbl('RELAY', .45, '#fff') }); },
+    XFMR(c) { const b = B(c); genericLeads(c, bodyOf(c), .2); prism(c, rectP(b[0] + .2, b[1] + .2, b[2] - .2, b[3] - .2), .2, 2.2, '#6b7079'); prism(c, rectP(b[0] + .7, b[1] + .2, b[2] - .7, b[3] - .2), 2.2, 2.4, '#b87333'); },
+    HEX(c) { const b = B(c); genericLeads(c, bodyOf(c), .2); prism(c, rectP(b[0], b[1], b[2], b[3]), .2, .9, '#151516', { lbl: { s: hexVal(c).toString(16).toUpperCase(), h: 2.2, col: '#ff3326' } }); },
+    VM(c) { meter3(c, 'V'); }, AM(c) { meter3(c, 'A'); },
+    VCC(c) { post3(c, '#d0302a'); }, GND(c) { post3(c, '#1d1d1f'); },
+  };
+  function meter3(c, u) { termPos(c); DEF[c.t].t.forEach(([tx, ty], i) => { frustum(c, tx, ty, .3, .3, 0, .9, i ? '#1d1d1f' : '#d0302a', 10); frustum(c, tx, ty, .12, .12, .9, 1.3, '#d8dde3', 6); }); const b = B(c); prism(c, rectP(-.5, -.35, .5, .35), 0, .15, '#f2c230', { lbl: lbl(u, .5, '#222') }); }
+  function post3(c, col) { const [tx, ty] = DEF[c.t].t[0]; frustum(c, tx, ty, .5, .5, 0, 1.1, col, 14); frustum(c, tx, ty, .22, .22, 1.1, 1.75, '#d8dde3', 10); }
+  function to92(c) { genericLeads(c, [-13, -2, 13, 10], .5); prism(c, circP(0, .15, .65, 12, PI, 2 * PI).concat([[.65, .5], [-.65, .5]]), .5, 2.1, '#1c1c1e', { lbl: lbl(PART[c.t] || '', .32, '#cfcfcf') }); }
+  function to220(c) { genericLeads(c, [-13, -6, 13, 6], .7); prism(c, rectP(-.8, -.25, .8, .25), .7, 2.4, '#1c1c1e', { lbl: lbl(PART[c.t] || c.t, .3, '#ddd') }); prism(c, rectP(-.8, .25, .8, .38), .7, 3.4, '#c9ced6'); }
+  function dip3(c) { const b = B(c), x0 = b[0] + .15, x1 = b[2] - .15, y0 = b[1] + .2, y1 = b[3] - .2; genericLeads(c, bodyOf(c), .25); prism(c, rectP(x0, y0, x1, y1), .25, .85, '#202226', { lbl: lbl(PART[c.t] || c.t, Math.min(.75, (x1 - x0) / 6), '#e9ecef') }); frustum(c, x0 + .45, (y0 + y1) / 2, .22, .22, .85, .86, '#0d0e10', 10); }
+  function block3(c) { // power / signal source -> connector posts: red = +V, black = GND / −, yellow = signal
+    DEF[c.t].t.forEach(([x, y], i) => { const s = srcLabel(c, i), col = /^\+/.test(s) ? '#d0302a' : (s === 'GND' || s === '−' || s === 'COM') ? '#1d1d1f' : '#e2b007'; frustum(c, x, y, .5, .5, 0, 1.1, col, 14); frustum(c, x, y, .22, .22, 1.1, 1.75, '#d8dde3', 10); });
+  }
+  ['NPN', 'PNP', 'NMOS', 'PMOS', 'NJF', 'PJF', 'DMOSN', 'DMOSP', 'UJT', 'PUT', 'PHQ', 'UM66'].forEach(t => MOD[t] = to92);
+  ['SCR', 'TRIAC', 'REG78', 'REG79', 'LM317'].forEach(t => MOD[t] = to220);
+  ['OPAMP', 'T555', 'AND', 'NAND', 'OR', 'NOR', 'XOR', 'XNOR', 'NOT', 'BUF', 'DFF', 'JKFF', 'TFF', 'CNT4', 'VCO', 'PLL', 'OPTO'].forEach(t => MOD[t] = dip3);
+  ['VDC', 'VADJ', 'VAC', 'FG', 'IDC', 'CLK'].forEach(t => MOD[t] = block3);
+  function generic3(c) { const b = B(c); genericLeads(c, bodyOf(c), .25); prism(c, rectP(b[0] + .1, b[1] + .1, b[2] - .1, b[3] - .1), .25, 1, '#4b5563', { lbl: lbl(c.ref || c.t, .45) }); }
+
+  /* ---------- camera / projection ---------- */
+  let CAM = null;
+  function camSetup(bd) {
+    const cx = (bd[0] + bd[2]) / 2, cz = (bd[1] + bd[3]) / 2, span = Math.max(bd[2] - bd[0], (bd[3] - bd[1]) * CW / Math.max(CH, 1) * .9, 8);
+    const F = Math.min(CW, CH) > 0 ? Math.max(CW, CH) * .95 : 800;
+    const d = span * F / Math.max(CW, 1) * 1.38 * P3.z;
+    const ce = Math.cos(P3.e), pos = [cx + d * ce * Math.sin(P3.yaw), d * Math.sin(P3.e), cz + d * ce * Math.cos(P3.yaw)];
+    const f = nrm(sub([cx, 0, cz], pos)); let r = crs(f, [0, 1, 0]); if (Math.hypot(...r) < 1e-6) r = [1, 0, 0]; r = nrm(r); const u = crs(r, f);
+    CAM = { pos, f, r, u, F, cx: CW / 2, cy: CH / 2 + 10 };
+  }
+  function proj(p) { const v = sub(p, CAM.pos), z = dot(v, CAM.f); if (z < .3) return null; return [CAM.cx + dot(v, CAM.r) * CAM.F / z, CAM.cy - dot(v, CAM.u) * CAM.F / z, z]; }
+  function shade(col, n, em) { const k = .38 + .62 * Math.max(0, dot(n, LIGHT)), e = em || 0; return `rgb(${col.map(v => Math.round(Math.min(255, v * (k + (1 - k) * e) + 30 * e))).join(',')})`; }
+
+  function texTri(img, P, Tq) {
+    const [p0, p1, p2] = P, [t0, t1, t2] = Tq;
+    const cxp = (p0[0] + p1[0] + p2[0]) / 3, cyp = (p0[1] + p1[1] + p2[1]) / 3, ex = p => { const dx = p[0] - cxp, dy = p[1] - cyp, l = Math.hypot(dx, dy) || 1; return [p[0] + dx / l * .7, p[1] + dy / l * .7]; };
+    const q0 = ex(p0), q1 = ex(p1), q2 = ex(p2);
+    const du1 = t1[0] - t0[0], dv1 = t1[1] - t0[1], du2 = t2[0] - t0[0], dv2 = t2[1] - t0[1], det = du1 * dv2 - du2 * dv1; if (Math.abs(det) < 1e-9) return;
+    const dx1 = p1[0] - p0[0], dy1 = p1[1] - p0[1], dx2 = p2[0] - p0[0], dy2 = p2[1] - p0[1];
+    const a = (dx1 * dv2 - dx2 * dv1) / det, c = (dx2 * du1 - dx1 * du2) / det, b = (dy1 * dv2 - dy2 * dv1) / det, d = (dy2 * du1 - dy1 * du2) / det;
+    const e = p0[0] - a * t0[0] - c * t0[1], f = p0[1] - b * t0[0] - d * t0[1];
+    g.save(); g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q1[0], q1[1]); g.lineTo(q2[0], q2[1]); g.closePath(); g.clip();
+    g.transform(a, b, c, d, e, f); g.drawImage(img, 0, 0); g.restore();
+  }
+  function drawBoardFace(img, bd, y, shadeK) {
+    const [x0, z0, x1, z1] = bd, nx = Math.max(6, Math.min(22, Math.round((x1 - x0) / 3))), nz = Math.max(4, Math.min(16, Math.round((z1 - z0) / 3)));
+    // solid underlay (also shows through drill holes as the far side)
+    const c4 = [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]].map(proj); if (c4.some(p => !p)) return;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const xa = x0 + (x1 - x0) * i / nx, xb = x0 + (x1 - x0) * (i + 1) / nx, za = z0 + (z1 - z0) * j / nz, zb = z0 + (z1 - z0) * (j + 1) / nz;
+      const P = [[xa, y, za], [xb, y, za], [xb, y, zb], [xa, y, zb]].map(proj); if (P.some(p => !p)) continue;
+      const Tq = [[xa, za], [xb, za], [xb, zb], [xa, zb]].map(([x, z]) => [(x - x0) * PPG, (z - z0) * PPG]);
+      texTri(img, [P[0], P[1], P[2]], [Tq[0], Tq[1], Tq[2]]); texTri(img, [P[0], P[2], P[3]], [Tq[0], Tq[2], Tq[3]]);
+    }
+    if (shadeK < 1) { g.fillStyle = `rgba(0,0,0,${(1 - shadeK) * .55})`; g.beginPath(); c4.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+  }
+
+  function render3D() {
+    g = ctx0; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const bgr = g.createLinearGradient(0, 0, 0, CH); bgr.addColorStop(0, '#2b3440'); bgr.addColorStop(1, '#151a21'); g.fillStyle = bgr; g.fillRect(0, 0, CW, CH);
+    nets();
+    const key = NET.key + '|' + P3.show.cu + '|' + UI.refEx + '|' + S.comps.filter(c => c.t === 'VCC' || SRC.has(c.t)).map(c => c.p.V + ',' + c.p.Vrms).join(';');
+    if (key !== P3.key || !P3.tex.top) { P3.key = key; P3.bd = boardBounds(); P3.tex.top = buildTex('top', P3.bd); P3.tex.bot = buildTex('bot', P3.bd); }
+    if (P3.fitReq) { P3.fitReq = false; }
+    // animate camera
+    if (P3.spin && !P3.drag) P3.tyaw += .004;
+    P3.yaw += (P3.tyaw - P3.yaw) * .2; P3.e += (P3.te - P3.e) * .2; P3.z += (P3.tz - P3.z) * .25;
+    const bd = P3.bd; camSetup(bd);
+    const fromTop = CAM.pos[1] > 0;
+    // floor shadow
+    { const sh = [[bd[0] + .6, -2.2, bd[1] + .9], [bd[2] + .6, -2.2, bd[1] + .9], [bd[2] + .6, -2.2, bd[3] + .9], [bd[0] + .6, -2.2, bd[3] + .9]].map(proj); if (fromTop && sh.every(Boolean)) { g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); sh.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); } }
+    // board edges (FR4)
+    const [x0, z0, x1, z1] = bd, yT = 0, yB = -T, cen = [(x0 + x1) / 2, -T / 2, (z0 + z1) / 2];
+    const sides = [[[x0, yT, z0], [x1, yT, z0], [x1, yB, z0], [x0, yB, z0]], [[x1, yT, z0], [x1, yT, z1], [x1, yB, z1], [x1, yB, z0]], [[x1, yT, z1], [x0, yT, z1], [x0, yB, z1], [x1, yB, z1]], [[x0, yT, z1], [x0, yT, z0], [x0, yB, z0], [x0, yB, z1]]];
+    for (const s of sides) { const fc = [(s[0][0] + s[2][0]) / 2, (s[0][1] + s[2][1]) / 2, (s[0][2] + s[2][2]) / 2]; let n = nrm(sub(fc, cen)); n[1] = 0; n = nrm(n); if (dot(n, sub(CAM.pos, fc)) <= 0) continue; const P = s.map(proj); if (P.some(p => !p)) continue; g.fillStyle = shade([196, 190, 120], n); g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.strokeStyle = 'rgba(40,90,50,.6)'; g.lineWidth = 1; g.beginPath(); g.moveTo(P[0][0], P[0][1]); g.lineTo(P[1][0], P[1][1]); g.moveTo(P[3][0], P[3][1]); g.lineTo(P[2][0], P[2][1]); g.stroke(); }
+    // board face
+    if (fromTop) drawBoardFace(P3.tex.top, bd, yT, .4 + .6 * Math.max(0, Math.sin(P3.e)) + .3); else drawBoardFace(P3.tex.bot, bd, yB, .9);
+    // parts / solder side
+    F3 = []; GL = [];
+    if (fromTop && P3.show.parts) for (const c of S.comps) { try { (MOD[c.t] || generic3)(c); } catch (err) { generic3(c); } }
+    if (!fromTop) for (const c of S.comps) for (const [x, y] of termPos(c)) { const cc = { x, y, r: 0, m: false }, i0 = F3.length; frustum(cc, 0, 0, .42, .08, yB, yB - .35, [205, 210, 216], 10, { cap: false }); for (let i = i0; i < F3.length; i++) F3[i].comp = c; F3.push({ line: [[x, yB, y], [x, yB - .6, y]], col: [225, 228, 232], w: .1, comp: c }); }
+    if (fromTop && P3.show.parts) for (const w of jumpers()) { const a = [w.x1, 0, w.y1], b = [w.x2, 0, w.y2], h = .45; F3.push({ line: [a, [a[0], h, a[2]]], col: [214, 219, 224], w: .12 }, { line: [[a[0], h, a[2]], [b[0], h, b[2]]], col: [214, 219, 224], w: .12 }, { line: [[b[0], h, b[2]], b], col: [214, 219, 224], w: .12 }); }
+    if (fromTop) scope.ch.forEach((ch, i) => { if (!ch.src || ch.src.k !== 'v') return; const a = [ch.src.x, .05, ch.src.y], b = [ch.src.x + .8, 3.6, ch.src.y - .8]; F3.push({ line: [a, b], col: hex2(CHC[i]), w: .14, probe: 'CH' + (i + 1), pc: CHC[i] }); });
+    // project + cull + sort
+    const items = [];
+    for (const f of F3) {
+      if (f.line) { const a = proj(f.line[0]), b = proj(f.line[1]); if (!a || !b) continue; items.push({ f, P: [a, b], d: (a[2] + b[2]) / 2 - .05 }); continue; }
+      const P = f.p.map(proj); if (P.some(p => !p)) continue;
+      const fc = [0, 0, 0]; f.p.forEach(p => { fc[0] += p[0]; fc[1] += p[1]; fc[2] += p[2]; }); fc[0] /= f.p.length; fc[1] /= f.p.length; fc[2] /= f.p.length;
+      let n = [0, 0, 0]; for (let i = 0; i < f.p.length; i++) { const a = f.p[i], b = f.p[(i + 1) % f.p.length]; n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]); }
+      n = nrm(n); if (dot(n, sub(fc, f.cen)) < 0) n = [-n[0], -n[1], -n[2]];
+      if (dot(n, sub(CAM.pos, fc)) <= 0) continue;
+      items.push({ f, P, n, fc, d: Math.hypot(...sub(fc, CAM.pos)) });
+    }
+    for (const it of items) if (it.f.line) it.d = Math.hypot(...sub(it.f.line[0].map((v, k) => (v + it.f.line[1][k]) / 2), CAM.pos)) - .05;
+    items.sort((a, b) => b.d - a.d);
+    const pk = new Map();
+    for (const it of items) {
+      const f = it.f, P = it.P;
+      if (f.line) { const z = (P[0][2] + P[1][2]) / 2; g.strokeStyle = `rgb(${f.col.join(',')})`; g.lineWidth = Math.max(1, f.w * CAM.F / z); g.lineCap = 'round'; g.beginPath(); g.moveTo(P[0][0], P[0][1]); g.lineTo(P[1][0], P[1][1]); g.stroke(); if (f.probe) { g.fillStyle = f.pc; rr(P[1][0] - 2, P[1][1] - 20, 34, 18, 4); g.fill(); utext(f.probe, P[1][0] + 15, P[1][1] - 11, '700 10px ' + MONO, '#111'); g.fillStyle = f.pc; circ(P[0][0], P[0][1], 3.5, true, false); } }
+      else {
+        const col = shade(f.col, it.n, f.em); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = .6; g.lineJoin = 'round';
+        g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.stroke();
+        if (f.lbl) faceLabel(f, it);
+      }
+      if (f.comp) { let o = pk.get(f.comp); if (!o) pk.set(f.comp, o = { c: f.comp, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9, d: 1e9 }); for (const p of P) { o.x0 = Math.min(o.x0, p[0]); o.y0 = Math.min(o.y0, p[1]); o.x1 = Math.max(o.x1, p[0]); o.y1 = Math.max(o.y1, p[1]); } o.d = Math.min(o.d, it.d); }
+    }
+    g.globalCompositeOperation = 'lighter';
+    for (const l of GL) { const p = proj(l.p); if (!p) continue; const r = l.r * CAM.F / p[2]; const gr = g.createRadialGradient(p[0], p[1], 1, p[0], p[1], r); gr.addColorStop(0, `rgba(${l.rgb.join(',')},${.75 * l.b})`); gr.addColorStop(1, `rgba(${l.rgb.join(',')},0)`); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, 2 * r, 2 * r); }
+    g.globalCompositeOperation = 'source-over';
+    P3.pick = [...pk.values()];
+    if (fromTop && P3.show.parts && P3.show.names) nameTags(pk);
+    // selection outline
+    if (UI.sel && UI.sel.k === 'c') { const o = pk.get(UI.sel.o); if (o) { g.strokeStyle = COL.sel; g.lineWidth = 1.6; g.setLineDash([5, 4]); rr(o.x0 - 4, o.y0 - 4, o.x1 - o.x0 + 8, o.y1 - o.y0 + 8, 6); g.stroke(); g.setLineDash([]); } }
+    // side badge
+    g.font = '700 11px ' + FONT; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = 'rgba(255,255,255,.72)';
+    g.fillText(fromTop ? 'ด้านบน (TOP) · ด้านอุปกรณ์ + สายจัมเปอร์' : 'ด้านล่าง (BOTTOM) · ลายทองแดงหน้าเดียว + จุดบัดกรี', CW - 14, CH - 62);
+  }
+  function nameTags(pk) {
+    const tags = [];
+    for (const o of pk.values()) {
+      const c = o.c; if (!c.ref || c.t === 'GND' || c.t === 'VCC') continue;
+      let v = ''; try { v = valText(c) || ''; } catch (e) { } if (!v && PART[c.t]) v = PART[c.t];
+      tags.push({ c, x: (o.x0 + o.x1) / 2, y: o.y0 - 6, d: o.d, a: c.ref, b: v });
+    }
+    tags.sort((p, q) => q.d - p.d);
+    const placed = [];
+    for (const t of tags) {
+      g.font = '700 11px ' + FONT; const wa = g.measureText(t.a).width; g.font = '500 10px ' + FONT; const wb = t.b ? g.measureText(t.b).width : 0;
+      const w = Math.max(wa, wb) + 12, h = t.b ? 30 : 17; let x = t.x - w / 2, y = t.y - h;
+      for (let k = 0; k < 6 && placed.some(r => x < r[2] && x + w > r[0] && y < r[3] && y + h > r[1]); k++) y -= h * .7;
+      placed.push([x, y, x + w, y + h]);
+      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(t.x, y + h); g.lineTo(t.x, t.y + 4); g.stroke();
+      g.fillStyle = 'rgba(14,18,24,.82)'; rr(x, y, w, h, 5); g.fill(); g.strokeStyle = UI.sel && UI.sel.o === t.c ? COL.sel : 'rgba(255,255,255,.22)'; rr(x, y, w, h, 5); g.stroke();
+      utext(t.a, x + w / 2, y + 9, '700 11px ' + FONT, '#ffd45c'); if (t.b) utext(t.b, x + w / 2, y + 22, '500 10px ' + FONT, '#e9edf2');
+    }
+  }
+  function faceLabel(f, it) {
+    const L = f.lbl, P = it.P; if (it.n[1] < .3) return;
+    let cx = 0, cy = 0; P.forEach(p => { cx += p[0]; cy += p[1]; }); cx /= P.length; cy /= P.length;
+    const fc = it.fc, a = proj([fc[0] - .5, fc[1], fc[2]]), b = proj([fc[0] + .5, fc[1], fc[2]]); if (!a || !b) return;
+    let ang = Math.atan2(b[1] - a[1], b[0] - a[0]); if (Math.cos(ang) < 0) ang += PI;
+    const sc = Math.hypot(b[0] - a[0], b[1] - a[1]), px = L.h * sc; if (px < 5) return;
+    g.save(); g.translate(cx, cy); g.rotate(ang); g.scale(1, Math.max(.25, Math.abs(it.n[1]) * .9 + .1));
+    g.font = `700 ${px.toFixed(1)}px ${MONO}`; g.fillStyle = L.col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(L.s, 0, 0); g.restore();
+  }
+
+  /* ---------- 3D interaction (captured on #stage before the 2D handlers) ---------- */
+  const stage = $('#stage');
+  const pick3 = (x, y) => { let best = null; for (const o of P3.pick) if (x >= o.x0 - 3 && x <= o.x1 + 3 && y >= o.y0 - 3 && y <= o.y1 + 3 && (!best || o.d < best.d)) best = o; return best && best.c; };
+  stage.addEventListener('pointerdown', e => {
+    if (UI.view !== 'p3d' || e.target !== cv) return; e.stopPropagation(); e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { }
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    P3.ptr.set(e.pointerId, { x, y });
+    if (P3.ptr.size === 2) { const [a, b] = [...P3.ptr.values()]; P3.drag = { pinch: Math.hypot(a.x - b.x, a.y - b.y), z: P3.tz }; return; }
+    P3.drag = { x, y, yaw: P3.tyaw, e: P3.te, moved: false, c: pick3(x, y) };
+    const c = P3.drag.c; if (c && c.t === 'PB' && UI.mode === 'exp') { c.p.pressed = true; changed(false); P3.drag.pb = c; }
+  }, true);
+  stage.addEventListener('pointermove', e => {
+    if (UI.view !== 'p3d' || !P3.ptr.has(e.pointerId)) return; e.stopPropagation();
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; P3.ptr.set(e.pointerId, { x, y });
+    const d = P3.drag; if (!d) return;
+    if (d.pinch != null) { const [a, b] = [...P3.ptr.values()]; if (a && b) P3.tz = clamp(d.z * d.pinch / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), .3, 3); return; }
+    if (Math.hypot(x - d.x, y - d.y) > 4) d.moved = true;
+    if (d.moved) { P3.tyaw = d.yaw - (x - d.x) * .008; P3.te = clamp(d.e + (y - d.y) * .008, -1.53, 1.53); P3.spin = false; syncBar(); }
+  }, true);
+  const up3 = e => {
+    if (UI.view !== 'p3d' || !P3.ptr.has(e.pointerId)) return; e.stopPropagation(); P3.ptr.delete(e.pointerId);
+    const d = P3.drag; if (!d) return; if (P3.ptr.size) { if (d.pinch != null) P3.drag = null; return; }
+    P3.drag = null;
+    if (d.pb) { d.pb.p.pressed = false; changed(false); }
+    if (d.pinch == null && !d.moved && e.type === 'pointerup') {
+      const c = d.c;
+      if (!c) { UI.sel = null; showProps(); return; }
+      if (UI.mode === 'exp' && c.t === 'SW') { c.p.closed = !c.p.closed; changed(false); }
+      else if (UI.mode === 'exp' && c.t === 'LSW') { c.p.on = !c.p.on; changed(false); }
+      UI.sel = { k: 'c', o: c }; showProps();
+    }
+  };
+  stage.addEventListener('pointerup', up3, true); stage.addEventListener('pointercancel', up3, true);
+  stage.addEventListener('wheel', e => { if (UI.view !== 'p3d' || e.target !== cv) return; e.preventDefault(); e.stopPropagation(); P3.tz = clamp(P3.tz * Math.exp(e.deltaY * .0012), .3, 3); }, { capture: true, passive: false });
+  stage.addEventListener('dblclick', e => { if (UI.view !== 'p3d' || e.target !== cv) return; e.stopPropagation(); preset('iso'); }, true);
+
+  stage.insertAdjacentHTML('beforeend', `<div id="v3bar" role="toolbar" aria-label="ควบคุมมุมมอง 3 มิติ">
+    <button data-a="top" title="มองจากด้านบน">ด้านบน</button><button data-a="bot" title="มองจากด้านล่าง เห็นลายทองแดง">ด้านล่าง</button><button data-a="flip" title="พลิกบอร์ดกลับด้าน">พลิก</button><button data-a="iso" title="มุมมองเอียง 3 มิติ">เอียง</button><button data-a="spin" title="หมุนบอร์ดอัตโนมัติ">หมุน</button>
+    <i></i><button data-a="parts" class="tg" title="แสดง/ซ่อนอุปกรณ์">อุปกรณ์</button><button data-a="names" class="tg" title="แสดง/ซ่อนชื่ออุปกรณ์">ชื่ออุปกรณ์</button><button data-a="cu" class="tg" title="ลายทองแดงหน้าเดียว (ด้านล่าง)">ลายทองแดง</button>
+    <i></i><button data-a="zin" aria-label="ซูมเข้า">＋</button><button data-a="zout" aria-label="ซูมออก">－</button></div>`);
+  function preset(a) {
+    if (a === 'top') { P3.te = 1.5; P3.tyaw = 0; }
+    else if (a === 'bot') { P3.te = -1.5; P3.tyaw = PI; }
+    else if (a === 'flip') { P3.te = -P3.te || -.9; P3.tyaw += PI; }
+    else if (a === 'iso') { P3.te = .9; P3.tyaw = -.42; P3.tz = 1; }
+    P3.spin = false;
+  }
+  function syncBar() { const b = $('#v3bar'); b.querySelector('[data-a=spin]').classList.toggle('on', P3.spin); b.querySelector('[data-a=parts]').classList.toggle('on', P3.show.parts); b.querySelector('[data-a=names]').classList.toggle('on', P3.show.names); b.querySelector('[data-a=cu]').classList.toggle('on', P3.show.cu); }
+  $('#v3bar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (a === 'spin') P3.spin = !P3.spin; else if (a === 'parts') P3.show.parts = !P3.show.parts; else if (a === 'names') P3.show.names = !P3.show.names; else if (a === 'cu') P3.show.cu = !P3.show.cu;
+    else if (a === 'zin') P3.tz = clamp(P3.tz / 1.25, .3, 3); else if (a === 'zout') P3.tz = clamp(P3.tz * 1.25, .3, 3); else preset(a);
+    syncBar();
+  });
+  syncBar();
+
+  /* ======================================================================================
+     E-KIT VIEW: every part on its own trainer module, banana jacks + patch cords, real probes
+     ====================================================================================== */
+  const PLATE = t => SRC.has(t) ? 'inst' : ['OPAMP', 'T555', 'AND', 'NAND', 'OR', 'NOR', 'XOR', 'XNOR', 'NOT', 'BUF', 'DFF', 'JKFF', 'TFF', 'CNT4', 'VCO', 'PLL', 'OPTO', 'UM66', 'HEX', 'REG78', 'REG79', 'LM317'].includes(t) ? 'ic'
+    : ['R', 'C', 'L', 'POT', 'LDR', 'XFMR'].includes(t) ? 'pas' : ['SW', 'PB', 'LSW', 'RELAY'].includes(t) ? 'sw' : ['LED', 'LAMP', 'MOTOR', 'BUZ', 'SPK', 'LPROBE'].includes(t) ? 'out' : ['VM', 'AM'].includes(t) ? 'meter' : 'semi';
+  const PCOL = { pas: ['#eef1f4', '#b9c1ca'], semi: ['#f3e8c9', '#c9b98b'], ic: ['#dbe9f8', '#9db6d3'], sw: ['#e0efe0', '#9fc29f'], out: ['#f6e1df', '#d3a6a1'], inst: ['#3a4048', '#1f2328'], meter: ['#f2c230', '#8a6a00'] };
+  function kitBg() {
+    g.fillStyle = '#2f4a63'; g.fillRect(0, 0, CW, CH);
+    const z = cam.z, step = G * z * 5; if (step < 12) return;
+    g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
+    for (let x = ((cam.x % step) + step) % step; x < CW; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, CH); g.stroke(); }
+    for (let y = ((cam.y % step) + step) % step; y < CH; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(CW, y); g.stroke(); }
+  }
+  function plateBox(c) { // local px box covering body + terminals
+    const b = bodyOf(c); let x0 = b[0], y0 = b[1], x1 = b[2], y1 = b[3];
+    for (const [tx, ty] of DEF[c.t].t) { x0 = Math.min(x0, tx * G); y0 = Math.min(y0, ty * G); x1 = Math.max(x1, tx * G); y1 = Math.max(y1, ty * G); }
+    const p = 9; return [x0 - p, y0 - p, x1 + p, y1 + p];
+  }
+  function drawPlate(c) {
+    const k = PLATE(c.t), [fc, ec] = PCOL[k], b = plateBox(c);
+    g.save(); g.translate(c.x * G, c.y * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1);
+    g.fillStyle = 'rgba(0,0,0,.35)'; rr(b[0] + 3, b[1] + 4, b[2] - b[0], b[3] - b[1], 6); g.fill();
+    const gr = g.createLinearGradient(0, b[1], 0, b[3]); gr.addColorStop(0, fc); gr.addColorStop(1, k === 'inst' ? '#2a2f35' : ec + '');
+    g.fillStyle = k === 'inst' ? gr : fc; g.strokeStyle = ec; g.lineWidth = 1.4; rr(b[0], b[1], b[2] - b[0], b[3] - b[1], 6); g.fill(); g.stroke();
+    if (b[2] - b[0] > 34 && b[3] - b[1] > 34) for (const [x, y] of [[b[0] + 5, b[1] + 5], [b[2] - 5, b[1] + 5], [b[2] - 5, b[3] - 5], [b[0] + 5, b[3] - 5]]) { g.fillStyle = '#a9b0b8'; circ(x, y, 2.4, true, false); g.strokeStyle = '#5d636b'; g.lineWidth = .8; ln(x - 1.6, y - 1.6, x + 1.6, y + 1.6); }
+    g.restore();
+  }
+  function instBody(c) { // power supply / function generator faces
+    if (c.t === 'VADJ') { vadjBody(c, true); return; }
+    if (c.t === 'VDC') { g.fillStyle = '#16191d'; rr(-14, -24, 28, 18, 3); g.fill(); utext(c.p.V.toFixed(1) + 'V', 0, -15, '700 8px ' + MONO, '#5dff7a'); utext('DC POWER', 0, 0, '700 5.5px ' + FONT, '#cfd5dc'); return; }
+    if (REAL[c.t]) REAL[c.t](c);
+  }
+  function jack(x, y, col) {
+    g.fillStyle = 'rgba(0,0,0,.35)'; circ(x + 1, y + 1.5, 6.6, true, false);
+    const gr = g.createRadialGradient(x - 2, y - 2, 1, x, y, 6.5); gr.addColorStop(0, col === '#1b1b1d' ? '#4a4a4e' : col); gr.addColorStop(1, col === '#f4f4f4' ? '#b9bec5' : col); g.fillStyle = gr; circ(x, y, 6.2, true, false);
+    g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = .8; circ(x, y, 6.2, false);
+    const m = g.createRadialGradient(x - 1, y - 1, .3, x, y, 3.2); m.addColorStop(0, '#f4f6f8'); m.addColorStop(1, '#7d848d'); g.fillStyle = m; circ(x, y, 3.1, true, false);
+    g.fillStyle = '#1a1c1f'; circ(x, y, 1.5, true, false);
+  }
+  function plug(x, y, col) { g.fillStyle = col; circ(x, y, 5, true, false); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; circ(x - .8, y - .8, 3, false); g.strokeStyle = 'rgba(0,0,0,.4)'; circ(x, y, 5, false); }
+  function cord(a, b, col, k) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), sag = 8 + L * .22 + (k % 3) * 4;
+    const c1 = [a[0] + dx * .25, a[1] + dy * .25 + sag], c2 = [a[0] + dx * .75, a[1] + dy * .75 + sag];
+    const path = () => { g.beginPath(); g.moveTo(a[0], a[1]); g.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], b[0], b[1]); };
+    g.lineCap = 'round'; g.save(); g.translate(2.5, 4); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 5; path(); g.stroke(); g.restore();
+    g.strokeStyle = col === '#1b1b1d' ? '#151517' : col; g.lineWidth = 4.4; path(); g.stroke();
+    g.strokeStyle = col === '#1b1b1d' ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.4)'; g.lineWidth = 1.2; g.save(); g.translate(-.9, -.9); path(); g.stroke(); g.restore();
+  }
+  function mst(pts) { const n = pts.length, inT = new Array(n).fill(false), d = new Array(n).fill(Infinity), p = new Array(n).fill(-1), E = []; d[0] = 0; for (let it = 0; it < n; it++) { let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || d[i] < d[u])) u = i; inT[u] = true; if (p[u] >= 0) E.push([p[u], u]); for (let v = 0; v < n; v++) if (!inT[v]) { const w = Math.hypot(pts[u][0] - pts[v][0], pts[u][1] - pts[v][1]); if (w < d[v]) { d[v] = w; p[v] = u; } } } return E; }
+  function probeKit(i, ch) {
+    let x, y; if (ch.src.k === 'v') { x = ch.src.x * G; y = ch.src.y * G; } else { const c = S.comps.find(o => o.id === ch.src.id); if (!c) return; x = c.x * G; y = c.y * G; }
+    const col = CHC[i], hx = x + 26, hy = y - 46, ang = Math.atan2(hy - y, hx - x);
+    // ground clip lead to the nearest GND jack
+    let gb = null, gd = 1e9; for (const n of NET.list) if (n.type === 'gnd') for (const t of n.terms) { const d = Math.hypot(t.x * G - x, t.y * G - y); if (d < gd) { gd = d; gb = [t.x * G, t.y * G]; } }
+    const bx = hx + 16 * Math.cos(ang), by = hy + 16 * Math.sin(ang);
+    if (gb) { g.strokeStyle = '#121214'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(bx - 6, by + 4); g.quadraticCurveTo((bx + gb[0]) / 2, Math.max(by, gb[1]) + 30, gb[0] + 6, gb[1] - 6); g.stroke(); g.save(); g.translate(gb[0] + 6, gb[1] - 6); g.rotate(-.7); g.fillStyle = '#1f1f22'; rr(-3, -11, 6, 12, 2); g.fill(); g.fillStyle = '#b9bfc6'; g.fillRect(-2.5, 0, 5, 5); g.restore(); }
+    // cable to the scope (off to the right of the view)
+    const ex = s2w(CW + 40, 0).x, ey = y - 80;
+    g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 4; g.beginPath(); g.moveTo(bx + 3, by + 4); g.bezierCurveTo(bx + 60, by - 10, ex - 120, ey + 60, ex, ey + 4); g.stroke();
+    g.strokeStyle = '#1e2126'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(bx, by); g.bezierCurveTo(bx + 60, by - 14, ex - 120, ey + 56, ex, ey); g.stroke();
+    // probe body + hook tip
+    g.save(); g.translate(x, y); g.rotate(ang);
+    g.strokeStyle = '#c9ced6'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, 0); g.lineTo(12, 0); g.stroke(); g.beginPath(); g.arc(3, -2.4, 2.6, PI * .4, PI * 1.6); g.stroke();
+    g.fillStyle = '#d6dadf'; rr(12, -3, 8, 6, 2); g.fill();
+    const L = Math.hypot(hx - x, hy - y) + 16, gr = g.createLinearGradient(0, -5, 0, 5); gr.addColorStop(0, '#3b4048'); gr.addColorStop(.5, '#22262b'); gr.addColorStop(1, '#111316');
+    g.fillStyle = gr; rr(20, -5, L - 20, 10, 4); g.fill(); g.fillStyle = col; g.fillRect(24, -5, 5, 10); g.fillRect(L - 10, -5, 4, 10);
+    g.restore();
+    g.fillStyle = col; rr(hx - 4, hy - 28, 40, 16, 4); g.fill(); utext((ch.src.k === 'i' ? 'I' : '') + 'CH' + (i + 1), hx + 16, hy - 20, '700 9px ' + MONO, '#111');
+  }
+  function renderKit() {
+    g = ctx0; g.setTransform(DPR, 0, 0, DPR, 0, 0); kitBg();
+    g.setTransform(DPR * cam.z, 0, 0, DPR * cam.z, DPR * cam.x, DPR * cam.y);
+    const v0 = UI.view; UI.view = 'real';
+    try {
+      nets();
+      for (const c of S.comps) drawPlate(c);
+      for (const c of S.comps) {
+        g.save(); g.translate(c.x * G, c.y * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1); CUR = c; g.lineCap = 'round'; g.lineJoin = 'round';
+        if (c.t !== 'GND' && c.t !== 'VCC') { if (c.t !== 'VADJ' && c.t !== 'VDC') leads(c, 'real'); g.lineWidth = 1; if (PLATE(c.t) === 'inst') instBody(c); else (REAL[c.t] || (() => { }))(c); }
+        CUR = null; g.restore();
+        if (c.t === 'GND' || c.t === 'VCC') { const [x, y] = termPos(c)[0], b = plateBox(c), wb = wxBox(c, b); utext(c.t === 'GND' ? 'GND' : '+' + trimNum(c.p.V) + 'V', (wb[0] + wb[2]) / 2 * G, (c.t === 'GND' ? wb[3] * G - 9 : wb[1] * G + 9), '700 8px ' + FONT, c.t === 'GND' ? '#333' : '#b3261e'); }
+        else { const wb = wxBox(c, plateBox(c)); if (c.ref) utext(c.ref, wb[0] * G + 4, wb[1] * G + 7, '700 7.5px ' + FONT, PLATE(c.t) === 'inst' ? '#e9edf2' : '#3a3f46', 'left'); }
+      }
+      // jacks (colour by net) and cords (minimum spanning tree per net)
+      let k = 0; const ends = [];
+      for (const n of NET.list) {
+        const col = netCol(n); for (const t of n.terms) jack(t.x * G, t.y * G, col);
+        if (n.terms.length < 2) continue;
+        const pts = n.terms.map(t => [t.x * G, t.y * G]); for (const [a, b] of mst(pts)) { cord(pts[a], pts[b], col, k++); ends.push([pts[a], col], [pts[b], col]); }
+      }
+      for (const [p, col] of ends) plug(p[0], p[1], col);
+      drawSel();
+      scope.ch.forEach((ch, i) => { if (ch.src) probeKit(i, ch); });
+      drawLabels();
+    } finally { UI.view = v0; }
+  }
+
+  /* ---------- hook into the renderer ---------- */
+  const renderPrev = render;
+  render = function () { if (UI.view === 'p3d') return render3D(); if (UI.view === 'kit') return renderKit(); renderPrev(); };
+  window.P3 = P3; window.kitNets = nets;
+  setTimeout(viewChanged, 0);
 }
 
 /* ---------- boot ---------- */
