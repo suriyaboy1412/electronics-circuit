@@ -540,7 +540,14 @@ body.sc-full #ioPanel{grid-area:io;max-height:34vh}
 @media (max-width:900px) and (orientation:portrait), (max-width:640px){.tvol input{width:54px}.tvol output{display:none}}
 #viewSeg button.dis{opacity:.38;cursor:not-allowed}
 #v3bar{display:none;position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:3;gap:4px;align-items:center;padding:5px;border-radius:10px;background:rgba(18,22,28,.82);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
-body.view-p3d #v3bar{display:flex}body.view-p3d #props,body.view-p3d #ws{z-index:4}
+body.view-p3d #v3bar{display:flex}
+#kbar{display:none;position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:3;gap:4px;align-items:center;padding:5px 6px;border-radius:10px;background:rgba(18,22,28,.82);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;color:#e9edf2;font:600 12px var(--ui)}
+body.view-kit #kbar{display:flex}body.view-kit #props,body.view-kit #ws{z-index:4}
+#kbar span{white-space:nowrap;padding:0 6px;opacity:.8}
+#kbar button{flex:0 0 auto;height:28px;padding:0 9px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e9edf2;font:600 12px var(--ui);cursor:pointer;white-space:nowrap}
+#kbar button:hover{background:rgba(255,255,255,.14)}
+body.view-kit #cv{cursor:grab;touch-action:none}
+@media (max-width:900px) and (orientation:portrait), (max-width:640px){#kbar{top:auto;bottom:62px}#kbar span{display:none}#kbar button{height:26px;padding:0 7px;font-size:11px}}body.view-p3d #props,body.view-p3d #ws{z-index:4}
 #v3bar button{flex:0 0 auto;height:28px;padding:0 9px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e9edf2;font:600 12px var(--ui);cursor:pointer;white-space:nowrap}
 #v3bar button:hover{background:rgba(255,255,255,.14)}#v3bar button.on{background:#ffc21a;border-color:#ffc21a;color:#221a00}
 #v3bar i{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 2px;flex:0 0 auto}
@@ -1474,11 +1481,11 @@ const EX = [
     comps: [['FG', 2, 8, 0, { wave: 'square', f: 1000, Vpp: 5, off: 2.5 }], ['C', 6, 6, 0, { C: 1e-8 }], ['R', 10, 8, 1, { R: 1000 }], ['GND', 6, 10, 0]],
     wires: [[2, 6, 4, 6], [8, 6, 10, 6], [2, 10, 10, 10]], probes: [[2, 6], [10, 6]], vd: [2, 2], td: 2e-4, trig: [0, 2.5],
     ws: { goal: 'สร้างพัลส์แหลม (Trigger pulse) ด้วยวงจร RC', steps: ['เทียบ τ = 10 µs กับคาบ 1 ms', 'เพิ่ม C เป็น 1 µF แล้วสังเกตว่าเอาต์พุตใกล้เคียงอินพุต'], q: ['ทำไมยอดพัลส์จึงเป็น +5 V และ −5 V'] } },
-  { course: '2003', unit: '555', name: 'ไอซี 555 แบบอะสเตเบิล', desc: 'R1 = 33 kΩ, R2 = 200 kΩ, C = 10 µF ได้คาบ T = 0.693 (R1 + 2R2) C ≈ 3 วินาที (f ≈ 0.33 Hz) LED กะพริบ ดูแรงดันตัวเก็บประจุแกว่งระหว่าง ⅓ และ ⅔ VCC',
-    comps: [['T555', 10, 8, 0], ['VCC', 4, 1, 0, { V: 5 }], ['R', 4, 3, 1, { R: 33000 }], ['R', 4, 7, 1, { R: 200000 }], ['C', 4, 11, 1, { C: 1e-5 }], ['GND', 7, 13, 0], ['LED', 15, 10, 1, { color: 'green' }], ['R', 15, 14, 1, { R: 330 }], ['GND', 15, 16, 0]],
+  { course: '2003', unit: '555', name: 'ไอซี 555 แบบอะสเตเบิล', desc: 'R1 = 1 kΩ, R2 = 287 kΩ, C = 10 µF LED แดงติด tH = 0.693 (R1 + R2) C ≈ 2 วินาที ดับ tL = 0.693 R2 C ≈ 2 วินาที ดูแรงดันตัวเก็บประจุแกว่งระหว่าง ⅓ และ ⅔ VCC',
+    comps: [['T555', 10, 8, 0], ['VCC', 4, 1, 0, { V: 5 }], ['R', 4, 3, 1, { R: 1000 }], ['R', 4, 7, 1, { R: 287000 }], ['C', 4, 11, 1, { C: 1e-5 }], ['GND', 7, 13, 0], ['LED', 15, 10, 1, { color: 'red' }], ['R', 15, 14, 1, { R: 330 }], ['GND', 15, 16, 0]],
     wires: [[4, 1, 10, 1], [10, 1, 10, 5], [4, 5, 6, 5], [6, 5, 6, 7], [6, 7, 7, 7], [4, 9, 7, 9], [7, 8, 5, 8], [5, 8, 5, 9], [4, 13, 10, 13], [10, 11, 10, 13], [13, 8, 15, 8]],
     probes: [[4, 9], [13, 8]], vd: [2, 2], td: 1, trig: -1,
-    ws: { goal: 'ออกแบบวงจรไฟกะพริบด้วย 555 ให้มีคาบ 3 วินาที', steps: ['วัดคาบเวลาจากช่อง CH2 (ประมาณ 3 s)', 'คำนวณ tH = 0.693(R1+R2)C ≈ 1.61 s และ tL = 0.693 R2 C ≈ 1.39 s เทียบกับค่าที่วัดได้'], q: ['T = 0.693 × (33 kΩ + 2 × 200 kΩ) × 10 µF ≈ 3.0 s', 'ถ้าต้องการคาบ 1.5 s โดยใช้ C = 10 µF เท่าเดิม R1 + 2R2 ต้องเป็นเท่าใด'] } },
+    ws: { goal: 'ออกแบบวงจรไฟกะพริบด้วย 555 ให้ LED แดงติด 2 วินาที ดับ 2 วินาที', steps: ['วัดช่วงเวลาติด (tH) และดับ (tL) จากช่อง CH2 (ประมาณ 2 s เท่ากัน)', 'คำนวณ tH = 0.693(R1+R2)C ≈ 2.0 s และ tL = 0.693 R2 C ≈ 1.99 s เทียบกับค่าที่วัดได้'], q: ['R2 = 2 s / (0.693 × 10 µF) ≈ 288.6 kΩ → ใช้ 287 kΩ และ R1 เพียง 1 kΩ ให้ tH ≈ tL', 'ทำไมวงจรอะสเตเบิล 555 แบบพื้นฐานจึงได้ tH มากกว่า tL เสมอ'] } },
   { course: '2003', unit: 'ตัวนับ', name: 'ตัวนับ 4 บิต + 7 Segment', desc: 'นาฬิกา 10 Hz ป้อนตัวนับไบนารี แสดงผล 0–F สังเกต Q0 มีความถี่เป็นครึ่งหนึ่งของ CLK',
     comps: [['CLK', 2, 7, 0, { f: 10, duty: 50 }], ['LSW', 5, 9, 0, { on: false }], ['CNT4', 8, 8, 0], ['HEX', 16, 8, 0]],
     wires: [[2, 7, 5, 7], [11, 6, 13, 6], [11, 7, 13, 7], [11, 8, 13, 8], [11, 9, 13, 9]], probes: [[2, 7], [11, 6]], vd: [5, 5], td: 0.2, trig: [0, 2.5],
@@ -1724,11 +1731,11 @@ const EX = [
     w: [],
     gnd: ['Q1.E', ['U1.GND', [4, 9]]], vcc: [['U1.VDD', 3, [4, 3]], ['SP1.0', 3]], probes: ['U1.OUT', 'SP1.1'], vd: [1, 1], td: 2e-3, speed: 1.5,
     ws: { goal: 'ประยุกต์ใช้ไอซีกำเนิดเสียง', steps: ['เปิดเสียงลำโพงในเมนู ⋯ แล้วฟังทำนอง', 'สังเกตความถี่ (f) ใน CH1 เปลี่ยนไปตามโน้ต'], q: ['ทำไมต้องใช้ทรานซิสเตอร์ขับลำโพงแทนการต่อโดยตรง'] } },
-  { course: '2104', unit: 'หน่วยที่ 9', name: '555 ไฟกะพริบสลับ LED 2 ดวง', desc: 'อะสเตเบิล R1 = 33 kΩ, R2 = 200 kΩ, C1 = 10 µF คาบ T = 0.693 (R1 + 2R2) C1 ≈ 3 วินาที ขับ LED 2 ดวงติดสลับกัน',
-    parts: [['U1', 'T555', 14, 8, 0], ['R1', 'R', 7, 3, 1, { R: 33000 }], ['R4', 'R', 7, 7, 1, { R: 200000 }], ['C1', 'C', 7, 12, 1, { C: 1e-5 }], ['LED1', 'LED', 20, 6, 1, { color: 'red' }], ['R2', 'R', 20, 2, 1, { R: 330 }], ['LED2', 'LED', 20, 10, 1, { color: 'green' }], ['R3', 'R', 20, 14, 1, { R: 330 }]],
+  { course: '2104', unit: 'หน่วยที่ 9', name: '555 ไฟกะพริบสลับ LED 2 ดวง', desc: 'อะสเตเบิล R1 = 1 kΩ, R4 = 287 kΩ, C1 = 10 µF ขับ LED แดงกับเขียวติดสลับกันดวงละ 2 วินาที (เขียวติดช่วง OUT สูง, แดงติดช่วง OUT ต่ำ)',
+    parts: [['U1', 'T555', 14, 8, 0], ['R1', 'R', 7, 3, 1, { R: 1000 }], ['R4', 'R', 7, 7, 1, { R: 287000 }], ['C1', 'C', 7, 12, 1, { C: 1e-5 }], ['LED1', 'LED', 20, 6, 1, { color: 'red' }], ['R2', 'R', 20, 2, 1, { R: 330 }], ['LED2', 'LED', 20, 10, 1, { color: 'green' }], ['R3', 'R', 20, 14, 1, { R: 330 }]],
     w: [['R1.1', [14, 1], 'U1.VCC'], ['R1.2', 'R4.1'], ['R4.1', [10, 5], [10, 7], 'U1.DIS'], ['R4.2', 'C1.1'], ['C1.1', [10, 10], [10, 8], 'U1.THR'], [[10, 9], 'U1.TRIG'], ['U1.OUT', [20, 8]]],
     gnd: ['C1.2', 'U1.GND', 'R3.2'], vcc: [['R1.1', 9], ['R2.1', 9]], probes: ['C1.1', 'U1.OUT'], vd: [2, 5], td: 1, trig: -1,
-    ws: { goal: 'ประยุกต์ 555 เป็นไฟกะพริบสลับ 2 ดวง คาบ 3 วินาที', steps: ['วัดคาบเวลาจาก CH2 (ประมาณ 3 s)', 'สังเกต LED1 ติดเมื่อ OUT ต่ำ LED2 ติดเมื่อ OUT สูง'], q: ['T = 0.693 (R1 + 2R4) C1 = 0.693 × 433 kΩ × 10 µF ≈ 3.0 s', 'f = 1.44/((R1 + 2R4)C1) ≈ 0.33 Hz'] } },
+    ws: { goal: 'ประยุกต์ 555 เป็นไฟกะพริบสลับ LED แดง–เขียว ดวงละ 2 วินาที', steps: ['จับเวลาที่ LED แดงติดและ LED เขียวติด (ประมาณดวงละ 2 s) และดูรูปคลื่นที่ CH2', 'สังเกต LED1 (แดง) ติดเมื่อ OUT ต่ำ LED2 (เขียว) ติดเมื่อ OUT สูง'], q: ['tH (เขียวติด) = 0.693 (R1 + R4) C1 = 0.693 × 288 kΩ × 10 µF ≈ 2.0 s', 'tL (แดงติด) = 0.693 R4 C1 = 0.693 × 287 kΩ × 10 µF ≈ 1.99 s', 'R1 ใช้เพียง 1 kΩ เพื่อให้สองช่วงเวลาเกือบเท่ากัน'] } },
   { course: '2104', unit: 'หน่วยที่ 10', name: 'VCO 566 ปรับความถี่ด้วยแรงดัน', desc: 'VR1 กำหนดแรงดันควบคุม VC ความถี่เอาต์พุตเปลี่ยนตามแรงดัน ได้ทั้งคลื่นสี่เหลี่ยมและสามเหลี่ยม',
     parts: [['U1', 'VCO', 12, 8, 0, { f0: 1000, kv: 400 }], ['VR1', 'POT', 5, 8, 1, { R: 10000, pos: 0.5 }]],
     w: [['VR1.W', 'U1.VC']],
@@ -1845,7 +1852,7 @@ const INFO = {
   'ไอซีกำเนิดเสียงดนตรี UM66 ขับลำโพง': { type: 'วงจรกำเนิดเสียง · วงจรขับลำโพง', use: 'ใช้ในกริ่งประตู ของเล่น การ์ดอวยพร และสัญญาณเตือน',
     parts: { U1: 'ไอซีกำเนิดทำนองเพลง ส่งคลื่นสี่เหลี่ยมตามโน้ต', RB: 'จำกัดกระแสเบส', Q1: 'ขยายกระแสขับลำโพง', SP1: 'ลำโพง 8 Ω แปลงสัญญาณไฟฟ้าเป็นเสียง' } },
   '555 ไฟกะพริบสลับ LED 2 ดวง': { type: 'วงจรกำเนิดสัญญาณ · วงจรไฟกะพริบ', use: 'ใช้ทำไฟเตือน ไฟจราจรจำลอง และไฟประดับ',
-    parts: { U1: 'ไอซีไทเมอร์ 555', R1: 'ตัวต้านทาน RA 33 kΩ', R4: 'ตัวต้านทาน RB 200 kΩ (คาบ ≈ 3 s)', C1: 'ตัวเก็บประจุกำหนดเวลา', LED1: 'ติดเมื่อ OUT ต่ำ (กระแสไหลเข้าขา OUT)', R2: 'จำกัดกระแส LED1', LED2: 'ติดเมื่อ OUT สูง (กระแสไหลออกจากขา OUT)', R3: 'จำกัดกระแส LED2' } },
+    parts: { U1: 'ไอซีไทเมอร์ 555', R1: 'ตัวต้านทาน RA 1 kΩ', R4: 'ตัวต้านทาน RB 287 kΩ (ติดดวงละ ≈ 2 s)', C1: 'ตัวเก็บประจุกำหนดเวลา', LED1: 'ติดเมื่อ OUT ต่ำ (กระแสไหลเข้าขา OUT)', R2: 'จำกัดกระแส LED1', LED2: 'ติดเมื่อ OUT สูง (กระแสไหลออกจากขา OUT)', R3: 'จำกัดกระแส LED2' } },
   'VCO 566 ปรับความถี่ด้วยแรงดัน': { type: 'วงจรกำเนิดสัญญาณควบคุมด้วยแรงดัน (VCO)', use: 'ใช้ในวงจรมอดูเลต FM เครื่องสังเคราะห์เสียง และเป็นส่วนหนึ่งของ PLL',
     parts: { U1: 'ไอซี VCO ให้คลื่นสี่เหลี่ยมและสามเหลี่ยม', VR1: 'ปรับแรงดันควบคุม VC' } },
   'เฟสล็อกลูป 565 ติดตามความถี่': { type: 'วงจรเฟสล็อกลูป (PLL) · วงจรสื่อสาร', use: 'ใช้ถอดรหัส FM สังเคราะห์ความถี่ กู้คืนสัญญาณนาฬิกา และถอดรหัสโทนสัญญาณ',
@@ -2218,17 +2225,17 @@ const EX555 = [
       steps: ['ประกอบวงจรตามรูป ตั้ง VCC = 5 V', 'กดปุ่ม START แล้วปล่อย จับเวลาที่ LED แดงติด (ดู CH2 ที่ขา 3 และ CH1 แรงดัน C1 อัดประจุถึง 3.3 V)', 'คำนวณ t = 1.1 R1 C1 แล้วเทียบกับเวลาที่วัดได้ (ควรได้ประมาณ 3 วินาที)', 'ทดลองเปลี่ยน R1 เป็น 82 kΩ และ 470 kΩ คำนวณและวัดเวลาเปรียบเทียบ', 'ทดลองกดปุ่ม START ซ้ำขณะ LED ยังติด สังเกตว่าเวลาเริ่มนับใหม่หรือไม่'],
       table: { head: ['R1 (kΩ)', 'C1 (µF)', 't คำนวณ 1.1RC (s)', 't วัดได้ (s)'], rows: [['270', '10', '2.97'], ['82', '10', '0.90'], ['470', '10', '5.17']] },
       q: ['t = 1.1 R C1 → R = 3 s / (1.1 × 10 µF) ≈ 272.7 kΩ เลือกค่ามาตรฐาน R1 = 270 kΩ ได้ t = 1.1 × 270 kΩ × 10 µF ≈ 2.97 s', 'ขา 2 ต้องต่ำกว่า ⅓VCC (1.67 V) จึงจะทริก R2 ดึงขา 2 ขึ้นไว้ตามปกติ', 'C2 0.01 µF ที่ขา 5 (CV) ลงกราวด์ ช่วยกันสัญญาณรบกวน ทำให้เวลาหน่วงคงที่'] } },
-  { course: '2104', unit: 'หน่วยที่ 5', name: 'ใบงานที่ 6/2 วงจรอะสเตเบิล 555 ไฟกะพริบ LED เขียว',
-    desc: 'ไฟเลี้ยง +5 V LED เขียวกะพริบเองต่อเนื่อง คาบ T = 0.693 (R1 + 2R2) C1 = 0.693 × 433 kΩ × 10 µF ≈ 3 วินาที (ติด ≈ 1.6 s ดับ ≈ 1.4 s)',
-    parts: [['U1', 'T555', 14, 8, 0], ['R1', 'R', 8, 2, 1, { R: 33000 }], ['R2', 'R', 8, 6, 3, { R: 200000 }], ['C1', 'C', 8, 10, 1, { C: 10e-6 }], ['LED1', 'LED', 19, 10, 1, { color: 'green' }], ['RL', 'R', 19, 14, 1, { R: 330 }], ['VCC', 'VADJ', 24, 4, 0, { V: 5, Vmax: 30 }]],
+  { course: '2104', unit: 'หน่วยที่ 5', name: 'ใบงานที่ 6/2 วงจรอะสเตเบิล 555 ไฟกะพริบ LED แดง',
+    desc: 'ไฟเลี้ยง +5 V LED แดงกะพริบเองต่อเนื่อง ติด T1 = 0.693 (R1 + R2) C1 ≈ 2 วินาที ดับ T2 = 0.693 R2 C1 ≈ 2 วินาที (R1 = 1 kΩ, R2 = 287 kΩ, C1 = 10 µF)',
+    parts: [['U1', 'T555', 14, 8, 0], ['R1', 'R', 8, 2, 1, { R: 1000 }], ['R2', 'R', 8, 6, 3, { R: 287000 }], ['C1', 'C', 8, 10, 1, { C: 10e-6 }], ['LED1', 'LED', 19, 10, 1, { color: 'red' }], ['RL', 'R', 19, 14, 1, { R: 330 }], ['VCC', 'VADJ', 24, 4, 0, { V: 5, Vmax: 30 }]],
     w: [['U1.DIS', [10, 7], [10, 4], 'R2.2'], ['R2.1', 'U1.THR'], ['U1.TRIG', [9, 9], [9, 8]], ['R1.1', [24, 0], 'VCC.+'], ['U1.VCC', [14, 0]], ['U1.OUT', [19, 8], 'LED1.A']],
     gnd: [['C1.2', [6, 12]], 'U1.GND', 'RL.2', 'VCC.−'], probes: ['C1.1', 'U1.OUT'], vd: [1, 2], td: 1, trig: -1,
     ws: { title: 'ใบงานที่ 6/2 วงจรอะสเตเบิลด้วยไอซี 555 (ไฟกะพริบ)',
-      goal: ['ต่อวงจรอะสเตเบิลมัลติไวเบรเตอร์ด้วยไอซี 555 ได้', 'เลือกค่าตัวต้านทานตามสูตรให้ได้คาบการกะพริบ 3 วินาที', 'คำนวณ T1, T2 และคาบเวลาได้'],
-      tools: ['ไอซี NE555 (U1)', 'ตัวต้านทาน 33 kΩ (R1), 200 kΩ (R2), 330 Ω (RL)', 'ตัวเก็บประจุ 10 µF (C1)', 'LED สีเขียว (LED1)', 'แหล่งจ่ายไฟกระแสตรง +5 V (VCC)', 'ออสซิลโลสโคป'],
-      steps: ['ประกอบวงจรตามรูป ตั้ง VCC = 5 V', 'สังเกต LED เขียวกะพริบ ดู CH1 (แรงดัน C1 แกว่ง 1.67–3.33 V) และ CH2 (ขา 3)', 'จับเวลาช่วง LED ติด (T1) และดับ (T2) บันทึก', 'ทดลองเปลี่ยน R2 เป็น 100 kΩ และ 330 kΩ แล้วทดลองซ้ำ', 'คำนวณเปรียบเทียบกับค่าที่วัดได้'],
-      table: { head: ['R2 (kΩ)', 'T1 คำนวณ', 'T2 คำนวณ', 'T1 วัด (s)', 'T2 วัด (s)', 'คาบ T (s)'], rows: [['200', '1.61 s', '1.39 s'], ['100', '0.92 s', '0.69 s'], ['330', '2.52 s', '2.29 s']] },
-      q: ['T1 (ติด) = 0.693 (R1 + R2) C1 = 0.693 × 233 kΩ × 10 µF ≈ 1.61 s', 'T2 (ดับ) = 0.693 R2 C1 = 0.693 × 200 kΩ × 10 µF ≈ 1.39 s', 'คาบ T = T1 + T2 ≈ 3.0 s ความถี่ ≈ 0.33 Hz (C2 0.01 µF ที่ขา 5 ช่วยให้คาบคงที่)'] } },
+      goal: ['ต่อวงจรอะสเตเบิลมัลติไวเบรเตอร์ด้วยไอซี 555 ได้', 'เลือกค่าตัวต้านทานตามสูตรให้ LED ติด 2 วินาที ดับ 2 วินาที', 'คำนวณ T1, T2 และคาบเวลาได้'],
+      tools: ['ไอซี NE555 (U1)', 'ตัวต้านทาน 1 kΩ (R1), 287 kΩ (R2), 330 Ω (RL)', 'ตัวเก็บประจุ 10 µF (C1)', 'LED สีแดง (LED1)', 'แหล่งจ่ายไฟกระแสตรง +5 V (VCC)', 'ออสซิลโลสโคป'],
+      steps: ['ประกอบวงจรตามรูป ตั้ง VCC = 5 V', 'สังเกต LED แดงกะพริบ ดู CH1 (แรงดัน C1 แกว่ง 1.67–3.33 V) และ CH2 (ขา 3)', 'จับเวลาช่วง LED ติด (T1) และดับ (T2) บันทึก', 'ทดลองเปลี่ยน R2 เป็น 150 kΩ และ 470 kΩ แล้วทดลองซ้ำ', 'คำนวณเปรียบเทียบกับค่าที่วัดได้'],
+      table: { head: ['R2 (kΩ)', 'T1 คำนวณ', 'T2 คำนวณ', 'T1 วัด (s)', 'T2 วัด (s)', 'คาบ T (s)'], rows: [['287', '2.00 s', '1.99 s'], ['150', '1.05 s', '1.04 s'], ['470', '3.26 s', '3.26 s']] },
+      q: ['ต้องการ T2 (ดับ) = 2 s → R2 = 2 / (0.693 × 10 µF) ≈ 288.6 kΩ เลือกค่ามาตรฐาน 287 kΩ', 'T1 (ติด) = 0.693 (R1 + R2) C1 = 0.693 × 288 kΩ × 10 µF ≈ 2.0 s ใช้ R1 เพียง 1 kΩ เพื่อให้ช่วงติดกับช่วงดับเกือบเท่ากัน (R1 ห้ามเป็น 0 เพราะจะลัดขา 7 ลงกราวด์)', 'T2 (ดับ) = 0.693 × 287 kΩ × 10 µF ≈ 1.99 s คาบ T ≈ 4 s ความถี่ ≈ 0.25 Hz'] } },
   { course: '2104', unit: 'หน่วยที่ 5', name: 'ใบงานที่ 6/3 (ก) 555 ควบคุมความเร็วมอเตอร์ด้วย PWM',
     desc: 'ไอซี 555 กำเนิดพัลส์ประมาณ 150 Hz ไดโอด D1/D2 แยกทางอัด–คายประจุผ่านสองข้างของ VR1 หมุนลูกบิดเปลี่ยนดิวตี้ไซเกิลโดยความถี่คงที่ มอสเฟต M2 ขับมอเตอร์ 12 V ความเร็วเปลี่ยนตามดิวตี้',
     parts: [['U1', 'T555', 14, 8, 0], ['R1', 'R', 10, 0, 1, { R: 1000 }], ['VR1', 'POT', 8, 4, 1, { R: 100000, pos: 0.5 }], ['D1', 'D', 6, 2, 2, { model: 'Si' }], ['D2', 'D', 6, 6, 0, { model: 'Si' }], ['C1', 'C', 4, 10, 1, { C: 1e-7 }], ['RG', 'R', 20, 10, 0, { R: 100 }], ['M2', 'NMOS', 24, 10, 0, { Vth: 3, K: 2 }], ['M1', 'MOTOR', 25, 4, 1, { V: 12, I: 0.3, rpm: 3000 }], ['D3', 'D', 28, 4, 3, { model: 'P' }], ['VCC', 'VADJ', 31, 2, 0, { V: 12, Vmax: 30 }]],
@@ -2262,7 +2269,7 @@ const EX555 = [
 }
 Object.assign(INFO, {
   'ใบงานที่ 6/1 วงจรโมโนสเตเบิล 555 สวิตช์ทริก ขับ LED แดง': { type: 'มัลติไวเบรเตอร์แบบโมโนสเตเบิล (วงจรตั้งเวลา)', use: 'ไฟบันไดตั้งเวลา หน่วงเวลาเปิดปิด กันสวิตช์เด้ง', parts: { U1: 'ไอซีไทเมอร์ NE555', R1: 'ตัวต้านทานกำหนดเวลา 270 kΩ (t = 1.1 × 270 kΩ × 10 µF ≈ 3 s)', C1: 'ตัวเก็บประจุกำหนดเวลา 10 µF', R2: 'ตัวต้านทานดึงขา 2 ขึ้น (pull-up)', START: 'สวิตช์กดทริกเริ่มนับเวลา', LED1: 'LED สีแดงแสดงช่วงเวลาหน่วง', RL: 'จำกัดกระแส LED', VCC: 'แหล่งจ่าย +5 V' } },
-  'ใบงานที่ 6/2 วงจรอะสเตเบิล 555 ไฟกะพริบ LED เขียว': { type: 'มัลติไวเบรเตอร์แบบอะสเตเบิล (ไฟกะพริบ)', use: 'ไฟกะพริบเตือน ไฟสัญญาณ สัญญาณนาฬิกาความถี่ต่ำ', parts: { U1: 'ไอซีไทเมอร์ NE555', R1: 'ตัวต้านทานอัดประจุ 33 kΩ', R2: 'ตัวต้านทานอัด/คายประจุ 200 kΩ (T = 0.693 × 433 kΩ × 10 µF ≈ 3 s)', C1: 'ตัวเก็บประจุกำหนดเวลา 10 µF', LED1: 'LED สีเขียวแสดงผล', RL: 'จำกัดกระแส LED', VCC: 'แหล่งจ่าย +5 V' } },
+  'ใบงานที่ 6/2 วงจรอะสเตเบิล 555 ไฟกะพริบ LED แดง': { type: 'มัลติไวเบรเตอร์แบบอะสเตเบิล (ไฟกะพริบ)', use: 'ไฟกะพริบเตือน ไฟสัญญาณ สัญญาณนาฬิกาความถี่ต่ำ', parts: { U1: 'ไอซีไทเมอร์ NE555', R1: 'ตัวต้านทานอัดประจุ 1 kΩ', R2: 'ตัวต้านทานอัด/คายประจุ 287 kΩ (ติด ≈ 2 s ดับ ≈ 2 s)', C1: 'ตัวเก็บประจุกำหนดเวลา 10 µF', LED1: 'LED สีแดงแสดงผล ติด 2 s ดับ 2 s', RL: 'จำกัดกระแส LED', VCC: 'แหล่งจ่าย +5 V' } },
   'ใบงานที่ 6/3 (ก) 555 ควบคุมความเร็วมอเตอร์ด้วย PWM': { type: 'วงจรกำเนิด PWM ขับมอเตอร์', use: 'ปรับความเร็วพัดลม ปั๊ม หุ่นยนต์ หรี่ไฟ LED', parts: { U1: 'ไอซีไทเมอร์ NE555 กำเนิดพัลส์', R1: 'ตัวต้านทานจำกัดกระแสขา 7', VR1: 'ปรับดิวตี้ไซเกิล (หมุนลูกบิด)', D1: 'ไดโอดทางอัดประจุ', D2: 'ไดโอดทางคายประจุ', C1: 'ตัวเก็บประจุกำหนดความถี่', RG: 'ตัวต้านทานเกต', M2: 'มอสเฟตกำลังขับมอเตอร์', M1: 'มอเตอร์ไฟฟ้ากระแสตรง 12 V', D3: 'ไดโอดป้องกันแรงดันย้อนกลับ', VCC: 'แหล่งจ่าย 12 V' } },
   'ใบงานที่ 6/3 (ข) 555 วงจรไซเรนสองเสียง': { type: 'วงจรกำเนิดเสียงไซเรน (มอดูเลตความถี่)', use: 'เสียงเตือนภัย ไซเรนของเล่น สัญญาณกันขโมย', parts: { U1: '555 อะสเตเบิลความถี่ต่ำ ≈ 1 Hz', R1: 'ตัวต้านทานกำหนดเวลา U1', R2: 'ตัวต้านทานกำหนดเวลา U1', C1: 'ตัวเก็บประจุกำหนดเวลา U1', R5: 'ป้อนสัญญาณจาก U1 ไปเปลี่ยนความถี่ U2 (18 kΩ)', U2: '555 อะสเตเบิลความถี่เสียง ≈ 1 kHz', R3: 'ตัวต้านทานกำหนดเวลา U2', R4: 'ตัวต้านทานกำหนดเวลา U2', C2: 'ตัวเก็บประจุกำหนดเวลา U2', R6: 'ตัวต้านทานเบส', Q1: 'ทรานซิสเตอร์ขยายกระแสขับลำโพง', SP1: 'ลำโพง 8 Ω', VCC: 'แหล่งจ่าย 9 V' } },
 });
@@ -4409,9 +4416,9 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
 
 /* ================= VIEW MODES: edit = schematic only · 3D PCB view · E-Kit trainer view ================= */
 {
-  /* ---------- shared: nets (union-find over wires + terminals; every GND / VCC symbol is its own bus jack) ---------- */
+  /* ---------- shared: nets = the simulator's own nodes (exactly the schematic connectivity); union-find only as a fallback ---------- */
   const NET = { key: '', list: [], ofPt: new Map() };
-  function netKey() { let s = S.wires.length + '|'; for (const w of S.wires) s += w.x1 + ',' + w.y1 + ',' + w.x2 + ',' + w.y2 + ';'; s += '|'; for (const c of S.comps) s += c.id + c.t + c.x + ',' + c.y + ',' + c.r + (c.m ? 'm' : '') + ';'; return s; }
+  function netKey() { let s = S.wires.length + '|'; for (const w of S.wires) s += w.x1 + ',' + w.y1 + ',' + w.x2 + ',' + w.y2 + ';'; s += '|'; for (const c of S.comps) s += c.id + c.t + c.x + ',' + c.y + ',' + c.r + (c.m ? 'm' : '') + ':' + (c._nd ? c._nd.join('.') : 'x') + ';'; return s; }
   function nets() {
     const k = netKey(); if (k === NET.key) return NET; NET.key = k;
     const par = new Map(), f = a => { while (par.get(a) !== a) { par.set(a, par.get(par.get(a))); a = par.get(a); } return a; };
@@ -4420,13 +4427,13 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
     const terms = [];
     for (const c of S.comps) termPos(c).forEach((p, i) => { add(K(p[0], p[1])); terms.push({ c, i, x: p[0], y: p[1], k: K(p[0], p[1]) }); });
     const groups = new Map();
-    for (const t of terms) { const r = f(t.k); if (!groups.has(r)) groups.set(r, { terms: [], type: 'sig', idx: 0 }); groups.get(r).terms.push(t); }
+    for (const t of terms) { const nd = t.c._nd && t.c._nd[t.i]; const r = nd != null ? 'n' + nd : 'k' + f(t.k); t.node = nd; if (!groups.has(r)) groups.set(r, { terms: [], type: 'sig', idx: 0, node: nd }); groups.get(r).terms.push(t); }
     const list = [...groups.values()]; let n = 0;
     for (const g of list) {
       let pw = false, gd = false;
       for (const t of g.terms) {
         const tt = t.c.t;
-        if (tt === 'GND') gd = true;
+        if (tt === 'GND' || t.node === 0) gd = true;
         else if (tt === 'VCC') pw = true;
         else if ((tt === 'VDC' || tt === 'VADJ') && t.i === 0) pw = true;
         else if ((tt === 'VDC' || tt === 'VADJ' || tt === 'FG' || tt === 'VAC' || tt === 'CLK') && t.i === 1) gd = gd || g.terms.some(o => o.c.t === 'GND');
@@ -4465,7 +4472,8 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
     document.querySelectorAll('#viewSeg button').forEach(b => { const off = UI.mode === 'edit' && b.dataset.v !== 'sch'; b.classList.toggle('dis', off); b.title = off ? 'ใช้ได้ในโหมดทดลอง' : VNAME[b.dataset.v] || ''; });
     if (UI.view === 'p3d') { $('#hint').textContent = 'มุมมอง 3 มิติ · ลากเพื่อหมุนบอร์ด · ล้อเมาส์ / สองนิ้วเพื่อซูม · แตะอุปกรณ์เพื่อเลือกหรือกดสวิตช์ · ดับเบิลคลิกเพื่อรีเซ็ตมุมมอง'; P3.fitReq = true; }
     else if (typeof setTool === 'function') setTool(UI.tool);
-    if (UI.view === 'kit' && UI._lastV !== 'kit') requestAnimationFrame(() => { try { fitView(); } catch (e) { } });
+    if (UI.view === 'kit') $('#hint').textContent = 'E-Kit · ลากแผงอุปกรณ์เพื่อย้าย (สายยืดตาม) · แตะสวิตช์เพื่อกด · ลากพื้นที่ว่างเพื่อเลื่อน · ล้อเมาส์/สองนิ้วเพื่อซูม · การย้ายใน E-Kit ไม่กระทบมุมมองอื่น';
+    if (UI.view === 'kit' && UI._lastV !== 'kit') requestAnimationFrame(() => { try { fitKit(); } catch (e) { } });
     UI._lastV = UI.view;
   }
 
@@ -4868,8 +4876,8 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
     const p = 9; return [x0 - p, y0 - p, x1 + p, y1 + p];
   }
   function drawPlate(c) {
-    const k = PLATE(c.t), [fc, ec] = PCOL[k], b = plateBox(c);
-    g.save(); g.translate(c.x * G, c.y * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1);
+    const k = PLATE(c.t), [fc, ec] = PCOL[k], b = plateBox(c), [px, py] = kp(c);
+    g.save(); g.translate(px * G, py * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1);
     g.fillStyle = 'rgba(0,0,0,.35)'; rr(b[0] + 3, b[1] + 4, b[2] - b[0], b[3] - b[1], 6); g.fill();
     const gr = g.createLinearGradient(0, b[1], 0, b[3]); gr.addColorStop(0, fc); gr.addColorStop(1, k === 'inst' ? '#2a2f35' : ec + '');
     g.fillStyle = k === 'inst' ? gr : fc; g.strokeStyle = ec; g.lineWidth = 1.4; rr(b[0], b[1], b[2] - b[0], b[3] - b[1], 6); g.fill(); g.stroke();
@@ -4899,10 +4907,14 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
   }
   function mst(pts) { const n = pts.length, inT = new Array(n).fill(false), d = new Array(n).fill(Infinity), p = new Array(n).fill(-1), E = []; d[0] = 0; for (let it = 0; it < n; it++) { let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || d[i] < d[u])) u = i; inT[u] = true; if (p[u] >= 0) E.push([p[u], u]); for (let v = 0; v < n; v++) if (!inT[v]) { const w = Math.hypot(pts[u][0] - pts[v][0], pts[u][1] - pts[v][1]); if (w < d[v]) { d[v] = w; p[v] = u; } } } return E; }
   function probeKit(i, ch) {
-    let x, y; if (ch.src.k === 'v') { x = ch.src.x * G; y = ch.src.y * G; } else { const c = S.comps.find(o => o.id === ch.src.id); if (!c) return; x = c.x * G; y = c.y * G; }
+    let x, y;
+    if (ch.src.k === 'v') { // hook onto a real jack of the probed node (nearest to where it was placed in the schematic)
+      let best = null, bd = 1e9; for (const n of NET.list) for (const t of n.terms) { if (ch.node != null ? t.node !== ch.node : (t.x !== ch.src.x || t.y !== ch.src.y)) continue; const d = Math.hypot(t.x - ch.src.x, t.y - ch.src.y); if (d < bd) { bd = d; best = t; } }
+      if (!best) return; [x, y] = ktp(best.c, best.i).map(v => v * G); x += 1; y -= 1;
+    } else { const c = S.comps.find(o => o.id === ch.src.id); if (!c) return; [x, y] = kp(c).map(v => v * G); }
     const col = CHC[i], hx = x + 26, hy = y - 46, ang = Math.atan2(hy - y, hx - x);
     // ground clip lead to the nearest GND jack
-    let gb = null, gd = 1e9; for (const n of NET.list) if (n.type === 'gnd') for (const t of n.terms) { const d = Math.hypot(t.x * G - x, t.y * G - y); if (d < gd) { gd = d; gb = [t.x * G, t.y * G]; } }
+    let gb = null, gd = 1e9; for (const n of NET.list) if (n.type === 'gnd') for (const t of n.terms) { const p = ktp(t.c, t.i), d = Math.hypot(p[0] * G - x, p[1] * G - y); if (d < gd) { gd = d; gb = [p[0] * G, p[1] * G]; } }
     const bx = hx + 16 * Math.cos(ang), by = hy + 16 * Math.sin(ang);
     if (gb) { g.strokeStyle = '#121214'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(bx - 6, by + 4); g.quadraticCurveTo((bx + gb[0]) / 2, Math.max(by, gb[1]) + 30, gb[0] + 6, gb[1] - 6); g.stroke(); g.save(); g.translate(gb[0] + 6, gb[1] - 6); g.rotate(-.7); g.fillStyle = '#1f1f22'; rr(-3, -11, 6, 12, 2); g.fill(); g.fillStyle = '#b9bfc6'; g.fillRect(-2.5, 0, 5, 5); g.restore(); }
     // cable to the scope (off to the right of the view)
@@ -4918,33 +4930,120 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
     g.restore();
     g.fillStyle = col; rr(hx - 4, hy - 28, 40, 16, 4); g.fill(); utext((ch.src.k === 'i' ? 'I' : '') + 'CH' + (i + 1), hx + 16, hy - 20, '700 9px ' + MONO, '#111');
   }
+  /* ---------- kit-only layout: each part may be offset (c.kx, c.ky in grid units); schematic / PCB / 3D / Lab never read it ---------- */
+  const kp = c => [c.x + (c.kx || 0), c.y + (c.ky || 0)];
+  const ktp = (c, i) => { const [a, b] = DEF[c.t].t[i], q = lrot(c, a, b), [x, y] = kp(c); return [x + q[0], y + q[1]]; };
+  const kbox = c => { const b = wxBox(c, plateBox(c)); return [b[0] + (c.kx || 0), b[1] + (c.ky || 0), b[2] + (c.kx || 0), b[3] + (c.ky || 0)]; };
+  const NUMTN = new Set(['1', '2', '0']);
+  function pinTag(c, i, x, y) { // pin name beside the jack, pushed toward the module body
+    const tn = DEF[c.t].tn[i]; if (!tn || NUMTN.has(tn) || c.t === 'GND' || c.t === 'VCC' || c.t === 'T555') return;
+    const [cx, cy] = kp(c).map(v => v * G), dx = cx - x, dy = cy - y, l = Math.hypot(dx, dy) || 1;
+    utext(tn, x + dx / l * 12, y + dy / l * 12, '700 7px ' + FONT, PLATE(c.t) === 'inst' ? '#e9edf2' : '#3a3f46');
+  }
   function renderKit() {
     g = ctx0; g.setTransform(DPR, 0, 0, DPR, 0, 0); kitBg();
     g.setTransform(DPR * cam.z, 0, 0, DPR * cam.z, DPR * cam.x, DPR * cam.y);
     const v0 = UI.view; UI.view = 'real';
     try {
       nets();
-      for (const c of S.comps) drawPlate(c);
-      for (const c of S.comps) {
-        g.save(); g.translate(c.x * G, c.y * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1); CUR = c; g.lineCap = 'round'; g.lineJoin = 'round';
+      const order = S.comps.filter(c => c !== KD.c).concat(KD.c && S.comps.includes(KD.c) ? [KD.c] : []);
+      for (const c of order) drawPlate(c);
+      for (const c of order) {
+        const [px, py] = kp(c);
+        g.save(); g.translate(px * G, py * G); g.rotate(c.r * PI / 2); if (c.m) g.scale(-1, 1); CUR = c; g.lineCap = 'round'; g.lineJoin = 'round';
         if (c.t !== 'GND' && c.t !== 'VCC') { if (c.t !== 'VADJ' && c.t !== 'VDC') leads(c, 'real'); g.lineWidth = 1; if (PLATE(c.t) === 'inst') instBody(c); else (REAL[c.t] || (() => { }))(c); }
         CUR = null; g.restore();
-        if (c.t === 'GND' || c.t === 'VCC') { const [x, y] = termPos(c)[0], b = plateBox(c), wb = wxBox(c, b); utext(c.t === 'GND' ? 'GND' : '+' + trimNum(c.p.V) + 'V', (wb[0] + wb[2]) / 2 * G, (c.t === 'GND' ? wb[3] * G - 9 : wb[1] * G + 9), '700 8px ' + FONT, c.t === 'GND' ? '#333' : '#b3261e'); }
-        else { const wb = wxBox(c, plateBox(c)); if (c.ref) utext(c.ref, wb[0] * G + 4, wb[1] * G + 7, '700 7.5px ' + FONT, PLATE(c.t) === 'inst' ? '#e9edf2' : '#3a3f46', 'left'); }
+        const wb = kbox(c);
+        if (c.t === 'GND' || c.t === 'VCC') utext(c.t === 'GND' ? 'GND' : '+' + trimNum(c.p.V) + 'V', (wb[0] + wb[2]) / 2 * G, (c.t === 'GND' ? wb[3] * G - 9 : wb[1] * G + 9), '700 8px ' + FONT, c.t === 'GND' ? '#333' : '#b3261e');
+        else {
+          const dark = PLATE(c.t) === 'inst', col = dark ? '#e9edf2' : '#3a3f46';
+          let v = ''; try { v = valText(c) || ''; } catch (e) { }
+          if (c.ref) utext(c.ref, wb[0] * G + 4, wb[1] * G + 7, '700 7.5px ' + FONT, col, 'left');
+          if (v) utext(v, wb[2] * G - 4, wb[1] * G + 7, '600 7px ' + FONT, dark ? '#9fe8b0' : '#1f5fbf', 'right');
+        }
+        if (UI.sel && UI.sel.k === 'c' && UI.sel.o === c) { g.strokeStyle = COL.sel; g.lineWidth = 2 / cam.z + 1; g.setLineDash([6, 4]); rr(wb[0] * G - 3, wb[1] * G - 3, (wb[2] - wb[0]) * G + 6, (wb[3] - wb[1]) * G + 6, 8); g.stroke(); g.setLineDash([]); }
       }
-      // jacks (colour by net) and cords (minimum spanning tree per net)
+      // jacks (colour by node) and patch cords: a minimum spanning tree over every jack of the same node
       let k = 0; const ends = [];
       for (const n of NET.list) {
-        const col = netCol(n); for (const t of n.terms) jack(t.x * G, t.y * G, col);
-        if (n.terms.length < 2) continue;
-        const pts = n.terms.map(t => [t.x * G, t.y * G]); for (const [a, b] of mst(pts)) { cord(pts[a], pts[b], col, k++); ends.push([pts[a], col], [pts[b], col]); }
+        const col = netCol(n), pts = n.terms.map(t => ktp(t.c, t.i).map(v => v * G));
+        n.terms.forEach((t, j) => { jack(pts[j][0], pts[j][1], col); pinTag(t.c, t.i, pts[j][0], pts[j][1]); });
+        if (pts.length < 2) continue;
+        for (const [a, b] of mst(pts)) { cord(pts[a], pts[b], col, k++); ends.push([pts[a], col], [pts[b], col]); }
       }
       for (const [p, col] of ends) plug(p[0], p[1], col);
-      drawSel();
       scope.ch.forEach((ch, i) => { if (ch.src) probeKit(i, ch); });
-      drawLabels();
     } finally { UI.view = v0; }
   }
+
+  /* ---------- kit interaction: drag modules (cords stretch), tap = switch / select, drag empty = pan ---------- */
+  const KD = { c: null };
+  const kitHit = wp => { const gx = wp.x / G, gy = wp.y / G; const order = S.comps.slice().reverse(); for (const c of order) { const b = kbox(c); if (gx >= b[0] && gx <= b[2] && gy >= b[1] && gy <= b[3]) return c; } return null; };
+  const kLocal = (c, wp) => { const [x, y] = kp(c); let [lx, ly] = rot(wp.x / G - x, wp.y / G - y, (4 - c.r) % 4); if (c.m) lx = -lx; return [lx * G, ly * G]; };
+  const KP = new Map();
+  stage.addEventListener('pointerdown', e => {
+    if (UI.view !== 'kit' || e.target !== cv) return; e.stopPropagation(); e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { }
+    KP.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    if (KP.size === 2) { const [a, b] = [...KP.values()]; KD.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: cam.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; KD.c = null; KD.pan = null; return; }
+    const wp = s2w(e.offsetX, e.offsetY), c = kitHit(wp);
+    KD.sx = e.offsetX; KD.sy = e.offsetY; KD.moved = false; KD.c = null; KD.pan = null; KD.vb = null; KD.pb = null;
+    if (!c) { KD.pan = { x: cam.x, y: cam.y }; return; }
+    if (c.t === 'VADJ') { const [lx, ly] = kLocal(c, wp); for (const kk of ['m', 'p']) { const [x, y, w, h] = VBTN[kk]; if (lx >= x - 2 && lx <= x + w + 2 && ly >= y - 2 && ly <= y + h + 3) { KD.vb = c; UI.vbtn = { c, dir: kk === 'p' ? 1 : -1, id: e.pointerId }; UI.sel = { k: 'c', o: c }; repStart(m => vadjStep(c, (kk === 'p' ? .1 : -.1) * m)); return; } } }
+    KD.c = c; KD.kx = c.kx || 0; KD.ky = c.ky || 0;
+    if (c.t === 'PB' && UI.mode === 'exp') { c.p.pressed = true; changed(false); KD.pb = c; }
+  }, true);
+  stage.addEventListener('pointermove', e => {
+    if (UI.view !== 'kit' || !KP.has(e.pointerId)) return; e.stopPropagation();
+    KP.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    if (KD.pinch) { const [a, b] = [...KP.values()]; if (!a || !b) return; const z = clamp(KD.pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(20, KD.pinch.d), .3, 3.5), wx = (KD.pinch.mx - cam.x) / cam.z, wy = (KD.pinch.my - cam.y) / cam.z; cam.z = z; cam.x = KD.pinch.mx - wx * z; cam.y = KD.pinch.my - wy * z; return; }
+    const dx = e.offsetX - KD.sx, dy = e.offsetY - KD.sy; if (Math.hypot(dx, dy) > 4 && !KD.moved) { KD.moved = true; if (KD.c) pushUndo(); if (KD.pb) { KD.pb.p.pressed = false; changed(false); KD.pb = null; } }
+    if (!KD.moved) return;
+    if (KD.pan) { cam.x = KD.pan.x + dx; cam.y = KD.pan.y + dy; }
+    else if (KD.c) { KD.c.kx = KD.kx + Math.round(dx / cam.z / G); KD.c.ky = KD.ky + Math.round(dy / cam.z / G); cv.style.cursor = 'grabbing'; }
+  }, true);
+  const kUp = e => {
+    if (UI.view !== 'kit' || !KP.has(e.pointerId)) return; e.stopPropagation(); KP.delete(e.pointerId); cv.style.cursor = '';
+    if (KD.pinch) { if (!KP.size) KD.pinch = null; return; }
+    if (KD.vb) { repStop(); UI.vbtn = null; KD.vb = null; save(); showProps(); return; }
+    if (KD.pb) { KD.pb.p.pressed = false; changed(false); }
+    const c = KD.c;
+    if (c && KD.moved) { if (!c.kx) delete c.kx; if (!c.ky) delete c.ky; save(); }
+    else if (c && e.type === 'pointerup') {
+      if (UI.mode === 'exp' && c.t === 'SW') { c.p.closed = !c.p.closed; changed(false); }
+      else if (UI.mode === 'exp' && c.t === 'LSW') { c.p.on = !c.p.on; changed(false); }
+      UI.sel = { k: 'c', o: c }; showProps();
+    } else if (!c && !KD.moved && KD.pan) { UI.sel = null; showProps(); }
+    KD.c = null; KD.pan = null; KD.pb = null;
+  };
+  stage.addEventListener('pointerup', kUp, true); stage.addEventListener('pointercancel', kUp, true);
+  stage.addEventListener('wheel', e => { if (UI.view !== 'kit' || e.target !== cv) return; e.preventDefault(); e.stopPropagation(); const f = Math.exp(-e.deltaY * .0015), z = clamp(cam.z * f, .3, 3.5), wx = (e.offsetX - cam.x) / cam.z, wy = (e.offsetY - cam.y) / cam.z; cam.z = z; cam.x = e.offsetX - wx * z; cam.y = e.offsetY - wy * z; }, { capture: true, passive: false });
+  stage.addEventListener('dblclick', e => { if (UI.view === 'kit' && e.target === cv) e.stopPropagation(); }, true);
+
+  function fitKit() {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const c of S.comps) { const b = kbox(c); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+    if (x0 > x1) return; const W = (x1 - x0 + 4) * G, H = (y1 - y0 + 6) * G, z = clamp(Math.min(CW / W, CH / H), .3, 3.5);
+    cam.z = z; cam.x = CW / 2 - (x0 + x1) / 2 * G * z; cam.y = CH / 2 - (y0 + y1) / 2 * G * z + 10;
+  }
+  function spreadKit() { // push overlapping modules apart (kit layout only)
+    pushUndo(); const M = 1.2, cs = S.comps;
+    for (let it = 0; it < 300; it++) {
+      let moved = false;
+      for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+        const a = cs[i], b = cs[j], A = kbox(a), B = kbox(b);
+        const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]) + M, oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]) + M; if (ox <= 0 || oy <= 0) continue;
+        const ca = [(A[0] + A[2]) / 2, (A[1] + A[3]) / 2], cb = [(B[0] + B[2]) / 2, (B[1] + B[3]) / 2]; moved = true;
+        if (ox < oy) { const s = (ca[0] <= cb[0] ? -1 : 1) * ox / 2; a.kx = (a.kx || 0) + s; b.kx = (b.kx || 0) - s; }
+        else { const s = (ca[1] <= cb[1] ? -1 : 1) * oy / 2; a.ky = (a.ky || 0) + s; b.ky = (b.ky || 0) - s; }
+      }
+      if (!moved) break;
+    }
+    for (const c of cs) { c.kx = Math.round(c.kx || 0); c.ky = Math.round(c.ky || 0); if (!c.kx) delete c.kx; if (!c.ky) delete c.ky; }
+    save(); fitKit();
+  }
+  function resetKit() { pushUndo(); for (const c of S.comps) { delete c.kx; delete c.ky; } save(); fitKit(); }
+  stage.insertAdjacentHTML('beforeend', `<div id="kbar" role="toolbar" aria-label="จัดวางชุดคิต"><span>E-Kit · ลากแผงอุปกรณ์เพื่อจัดวาง</span><button data-k="spread" title="ดันแผงที่ซ้อนกันให้แยกออกจากกัน">จัดห่างอัตโนมัติ</button><button data-k="reset" title="คืนตำแหน่งตามวงจร Schematic">คืนตำแหน่งเดิม</button><button data-k="fit" title="ซูมให้เห็นทั้งชุด">พอดีจอ</button></div>`);
+  $('#kbar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ({ spread: spreadKit, reset: resetKit, fit: fitKit })[b.dataset.k](); });
 
   /* ---------- hook into the renderer ---------- */
   const renderPrev = render;
@@ -4976,6 +5075,12 @@ try { const sv = localStorage.getItem('circuitsim-vol'); if (sv !== null && isFi
     utext('NE555', (x0 + x1) / 2, (y0 + y1) / 2, '600 9px ' + MONO, '#e9ecef');
     pinNums(c);
   };
+}
+
+/* keep E-Kit module positions with the circuit (autosave / undo) without touching schematic coordinates */
+{
+  const snap0 = snap;
+  snap = function () { const o = JSON.parse(snap0()); o.comps.forEach((c, i) => { const s = S.comps[i]; if (s.kx) c.kx = s.kx; if (s.ky) c.ky = s.ky; }); return JSON.stringify(o); };
 }
 
 /* ---------- boot ---------- */
